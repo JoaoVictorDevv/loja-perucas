@@ -1,36 +1,21 @@
-import { Product } from './product';
-
 export interface CartItem {
-  product: Product;
+  /**
+   * Identificador único do item no carrinho:
+   * Combinação determinística de `${productId}-${sortedSelectedVariations}`
+   */
+  id: string;
+  productId: string;
+  productSlug: string;
+  productName: string;
+  primaryImage: string;
+  selectedVariations: Record<string, string>; // { "Comprimento": "60 cm", "Cor": "Castanho Iluminado" }
   quantity: number;
-  selectedCapSize?: 'P (52-54cm)' | 'M (55-57cm)' | 'G (58-60cm)';
-  unitPrice: number; // Stored price
-  addedAt: number;
+  unitPrice?: number | null; // Se preenchido no produto
+  isAvailable?: boolean; // false se o produto for desativado ou removido do catálogo
 }
 
-export interface Coupon {
-  code: string;
-  discountPercentage: number;
-  minOrderValue?: number;
-  description: string;
-}
-
-export interface ShippingOption {
-  id: 'pac' | 'sedex' | 'express';
-  name: string;
-  price: number;
-  days: string;
-  description: string;
-}
-
-export interface CartSummary {
-  itemsCount: number;
-  subtotal: number;
-  discountValue: number;
-  shippingValue: number;
-  pixTotal: number;
-  installmentValue: number;
-  installmentsCount: number;
-  total: number;
-  integrityHash: string; // Anti-tampering signature
+export interface CartStorageState {
+  version: number;
+  items: CartItem[];
+  updatedAt: string;
 }

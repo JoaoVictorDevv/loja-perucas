@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* ==========================================================================
+     VLR CABELOS - PALETA DE DESIGN TOKENS
+     Personalizável pelo cliente. Tons: Off-white, Bege Claro, Champagne, Dourado e Marrom.
+     ========================================================================== */
+  
+  /* Fundos e Superfícies */
+  --color-bg-primary: #FCFAF7;       /* Off-white nobre e luminoso */
+  --color-bg-secondary: #F5EFEB;     /* Bege claro suave */
+  --color-bg-card: #FFFFFF;          /* Branco puro para cartões com relevo */
+  --color-bg-elevated: #FAF6F2;      /* Bege delicado para popovers e drawers */
+  
+  /* Champagne & Tons Quentes */
+  --color-champagne-50: #FAF5F0;
+  --color-champagne-100: #F3EAE1;
+  --color-champagne-200: #E7D8CA;
+  --color-champagne-300: #D8C3B1;
+  
+  /* Dourado Suave de Joalheria */
+  --color-gold-light: #DFC78C;
+  --color-gold: #B68D40;             /* Dourado nobre com contraste AA em texto médio/grande */
+  --color-gold-dark: #8F6924;
+  
+  /* Tons de Cabelo (Marrom e Ébano Natural) */
+  --color-hair-50: #F8F5F2;
+  --color-hair-100: #ECE4DE;
+  --color-hair-200: #DACBC1;
+  --color-hair-300: #C2AEA0;
+  --color-hair-400: #A88F7F;
+  --color-hair-500: #886F60;
+  --color-hair-700: #544136;
+  --color-hair-800: #35271F;
+  --color-hair-900: #1C1410;         /* Marrom quase preto, máxima legibilidade */
+
+  /* Bordas e Divisores */
+  --color-border-subtle: #E8DFD7;
+  --color-border-strong: #CBB9AA;
+
+  /* WhatsApp Oficial */
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #1EBE5D;
+}
+
+/* ==========================================================================
+   RESET & TIPOGRAFIA
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-bg-primary);
+  color: var(--color-hair-900);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Foco visível acessível WCAG */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Áreas de toque mobile de no mínimo 44x44px */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Respeito a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scrollbar refinada */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
