@@ -11,7 +11,7 @@ import { trackConversionEvent } from "@/lib/analytics";
 export default function EditorialBanner() {
   const waLink = generateGeneralWhatsAppLink(
     PLACEHOLDER_SETTINGS.whatsappNumber,
-    "Olá! Vi o destaque da VLR Cabelos e gostaria de consultar cabelos humanos para transformação."
+    "Olá! Vi o destaque da VLR Cabelos e gostaria de consultar cabelos humanos do Sul."
   );
 
   const handleClick = () => {
@@ -40,7 +40,7 @@ export default function EditorialBanner() {
             </h2>
 
             <p className="text-sm sm:text-base text-hair-200 font-light leading-relaxed max-w-xl">
-              Nossa missão é fornecer fios humanos selecionados mecha a mecha, garantindo cutículas preservadas, pontas volumosas e integração perfeita ao seu cabelo original.
+              Trabalhamos exclusivamente com cabelos humanos do Sul, selecionados para oferecer naturalidade, pontas bonitas e integração harmoniosa aos fios originais.
             </p>
 
             <div className="pt-2">
@@ -61,7 +61,7 @@ export default function EditorialBanner() {
           <div className="relative h-72 sm:h-96 lg:h-full min-h-[360px] lg:col-span-5 bg-hair-900">
             <Image
               src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=1200&q=80"
-              alt="Naturalidade e brilho dos cabelos humanos VLR Cabelos"
+              alt="Naturalidade e brilho dos cabelos humanos do Sul VLR Cabelos"
               fill
               sizes="(max-width: 1024px) 100vw, 45vw"
               className="object-cover"

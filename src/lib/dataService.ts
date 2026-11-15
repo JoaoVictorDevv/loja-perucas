@@ -104,7 +104,7 @@ export async function getProducts(options?: FilterOptions): Promise<Product[]> {
   }
 
   if (options?.search && options.search.trim() !== "") {
-    const q = options.search.toLowerCase().trim();
+    const q = options.search.toLowerCase().trim().slice(0, 100);
     list = list.filter(
       (p) =>
         p.name.toLowerCase().includes(q) ||

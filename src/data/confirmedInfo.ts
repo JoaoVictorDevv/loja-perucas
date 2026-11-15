@@ -4,16 +4,18 @@
  */
 export const CONFIRMED_INFO = {
   companyName: "VLR Cabelos",
+  ownerName: "Val Cherri",
+  ownerDescription: "Especialista em cabelos humanos do Sul, mãe, empresária e paranaense.",
   instagramHandle: "@val.cherrii",
   instagramUrl: "https://www.instagram.com/val.cherrii",
   heroHeading: "Seu cabelo, sua transformação.",
   heroSupportText:
-    "Descubra a beleza e a qualidade dos nossos cabelos humanos. Trabalhamos com produtos selecionados para proporcionar naturalidade, confiança e autoestima.",
+    "Descubra a beleza e a qualidade dos nossos cabelos humanos do Sul. Fios selecionados para proporcionar naturalidade, confiança e autoestima.",
   confirmedPillars: [
     {
       id: "human-hair",
-      title: "Cabelos 100% Humanos",
-      description: "Fios rigorosamente selecionados, com cutículas preservadas e caimento natural.",
+      title: "Cabelos Humanos do Sul",
+      description: "Trabalhamos exclusivamente com fios do Sul, selecionados por sua naturalidade e qualidade.",
     },
     {
       id: "experience",
@@ -32,8 +34,8 @@ export const CONFIRMED_INFO = {
     },
     {
       id: "specialized",
-      title: "Especializada em cabelos e mega hair",
-      description: "Foco exclusivo em soluções capilares para valorizar a beleza e autoestima feminina.",
+      title: "Especializada em Cabelos do Sul",
+      description: "Foco exclusivo em fios humanos do Sul e soluções em mega hair.",
     },
     {
       id: "personalized-service",

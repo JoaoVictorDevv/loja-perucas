@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { CartItem, CartStorageState } from "@/types/cart";
 import { Product } from "@/types/product";
+import { PLACEHOLDER_PRODUCTS } from "@/data/placeholders";
 import {
   CART_STORAGE_KEY,
   CURRENT_CART_VERSION,
@@ -44,7 +45,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const stored = localStorage.getItem(CART_STORAGE_KEY);
       if (stored) {
         const loadedItems = parseCartStorage(stored);
-        setItems(loadedItems);
+        const reconciled = reconcileCartWithCatalog(loadedItems, PLACEHOLDER_PRODUCTS);
+        setItems(reconciled.updatedItems);
+        setHasUnavailableItems(reconciled.hasUnavailableItems);
       }
     } catch (err) {
       console.error("Falha ao inicializar carrinho:", err);
@@ -73,7 +76,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === CART_STORAGE_KEY && e.newValue) {
         const updated = parseCartStorage(e.newValue);
-        setItems(updated);
+        const reconciled = reconcileCartWithCatalog(updated, PLACEHOLDER_PRODUCTS);
+        setItems(reconciled.updatedItems);
+        setHasUnavailableItems(reconciled.hasUnavailableItems);
       }
     };
     window.addEventListener("storage", handleStorageChange);

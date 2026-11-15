@@ -5,21 +5,29 @@
 
 declare global {
   interface Window {
-    fbq?: (...args: any[]) => void;
-    gtag?: (...args: any[]) => void;
-    dataLayer?: any[];
+    fbq?: (...args: unknown[]) => void;
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
   }
 }
 
-export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
-export const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "";
+import { getSafeTrackingId } from "@/lib/security";
+
+export const META_PIXEL_ID = getSafeTrackingId(
+  process.env.NEXT_PUBLIC_META_PIXEL_ID || "",
+  "meta"
+);
+export const GOOGLE_TAG_ID = getSafeTrackingId(
+  process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "",
+  "google"
+);
 
 /**
  * Dispara evento de conversão tanto no Meta Pixel quanto no Google Ads/GA4 de forma segura.
  */
 export function trackConversionEvent(
   eventName: "Contact" | "AddToCart" | "InitiateCheckout" | "ViewContent" | "Lead",
-  params?: Record<string, any>
+  params?: Record<string, string | number | boolean | null | undefined>
 ) {
   if (typeof window === "undefined") return;
 

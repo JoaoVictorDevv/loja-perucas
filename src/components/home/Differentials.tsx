@@ -5,8 +5,8 @@ export default function Differentials() {
   const differentials = [
     {
       icon: Sparkles,
-      title: "Cabelos 100% Humanos",
-      description: "Fios rigorosamente selecionados com cutículas alinhadas e toque sedoso.",
+      title: "Cabelos Humanos do Sul",
+      description: "Origem única em todo o catálogo, com fios selecionados, naturais e de toque sedoso.",
     },
     {
       icon: Award,
@@ -46,7 +46,7 @@ export default function Differentials() {
             Nossos Diferenciais
           </h2>
           <p className="text-sm text-hair-600 font-light">
-            Compromisso com a naturalidade, transparência e respeito à transformação de cada mulher.
+            Especialização em cabelos humanos do Sul, com transparência sobre a origem dos fios em todo o catálogo.
           </p>
         </div>
 

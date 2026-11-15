@@ -14,30 +14,31 @@ import { PLACEHOLDER_SETTINGS } from "@/data/placeholders";
 import { generateGeneralWhatsAppLink } from "@/lib/whatsapp";
 
 export const metadata = {
-  title: "Catálogo de Cabelos 100% Humanos | VLR Cabelos",
+  title: "Catálogo de Cabelos Humanos do Sul | VLR Cabelos",
   description:
-    "Explore nosso catálogo completo com cabelos brasileiros do sul, russos, mega hair fita adesiva e queratina. Escolha suas variações e solicite orçamento direto pelo WhatsApp.",
+    "Explore nosso catálogo exclusivo de cabelos humanos do Sul: naturais, loiros, ondulados, cacheados, fita adesiva e queratina.",
 };
 
 export default async function CatalogoPage({
   searchParams,
 }: {
-  searchParams?: {
+  searchParams?: Promise<{
     categoria?: string;
     busca?: string;
     comprimento?: string;
     cor?: string;
     textura?: string;
     ordenar?: "featured" | "newest" | "name_asc";
-  };
+  }>;
 }) {
+  const params = await searchParams;
   const filterOptions: FilterOptions = {
-    categorySlug: searchParams?.categoria,
-    search: searchParams?.busca,
-    length: searchParams?.comprimento,
-    color: searchParams?.cor,
-    texture: searchParams?.textura,
-    sortBy: searchParams?.ordenar,
+    categorySlug: params?.categoria?.slice(0, 100),
+    search: params?.busca?.slice(0, 100),
+    length: params?.comprimento?.slice(0, 50),
+    color: params?.cor?.slice(0, 80),
+    texture: params?.textura?.slice(0, 80),
+    sortBy: params?.ordenar,
   };
 
   const [categories, metadata, products] = await Promise.all([
@@ -58,15 +59,15 @@ export default async function CatalogoPage({
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-border-strong/50 bg-surface-secondary px-4 py-1 text-xs font-semibold uppercase tracking-widest text-hair-800">
             <Sparkles className="h-3.5 w-3.5 text-gold" />
-            <span>Curadoria Exclusiva • Fios Selecionados</span>
+            <span>Origem Única • Cabelos Humanos do Sul</span>
           </div>
 
           <h1 className="font-serif text-3xl sm:text-5xl text-hair-900 font-medium tracking-tight">
-            Catálogo de Cabelos & Mega Hair
+            Catálogo de Cabelos do Sul
           </h1>
 
           <p className="text-sm sm:text-base text-hair-600 font-light leading-relaxed">
-            Selecione seus produtos e variações preferidas. Ao finalizar seu pedido, uma mensagem formatada é enviada diretamente ao nosso WhatsApp para alinhamento de valores, atacado e envio para todo o Brasil.
+            Todos os fios do catálogo são cabelos humanos do Sul. Escolha textura, tonalidade, comprimento e método para solicitar seu orçamento pelo WhatsApp.
           </p>
         </div>
 

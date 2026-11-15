@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Campaign } from "@/types/campaign";
+import { getSafeInternalHref } from "@/lib/security";
 
 interface CampaignBannerProps {
   campaign: Campaign | null;
@@ -35,7 +36,7 @@ export default function CampaignBanner({ campaign }: CampaignBannerProps) {
             {campaign.buttonText && campaign.buttonLink && (
               <div className="pt-2">
                 <Link
-                  href={campaign.buttonLink}
+                  href={getSafeInternalHref(campaign.buttonLink)}
                   className="touch-target inline-flex items-center gap-2 rounded-sm bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-wider text-hair-900 hover:bg-gold-light transition-colors shadow-sm"
                 >
                   <span>{campaign.buttonText}</span>

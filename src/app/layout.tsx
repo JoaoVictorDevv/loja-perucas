@@ -23,13 +23,22 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "VLR Cabelos | Cabelos 100% Humanos e Mega Hair",
+  metadataBase: new URL("https://vlrcabelos.com.br"),
+  title: "VLR Cabelos | Cabelos Humanos do Sul e Mega Hair",
   description:
-    "Especializada em cabelos 100% humanos e mega hair. Mais de 10 anos de experiência, atacado e varejo com envio para todo o Brasil. Monte seu carrinho e solicite orçamento pelo WhatsApp.",
+    "Especializada exclusivamente em cabelos humanos do Sul e mega hair. Mais de 10 anos de experiência, atacado e varejo com envio para todo o Brasil.",
   openGraph: {
-    title: "VLR Cabelos | Cabelos 100% Humanos e Mega Hair",
+    title: "VLR Cabelos | Cabelos Humanos do Sul e Mega Hair",
     description:
-      "Descubra a beleza e a qualidade dos nossos cabelos humanos selecionados. Atacado e varejo com envio para todo o Brasil.",
+      "Cabelos humanos do Sul selecionados, no atacado e varejo, com envio para todo o Brasil.",
+    images: [
+      {
+        url: "/images/val-cherri/estoque-instagram-v2.png",
+        width: 1103,
+        height: 250,
+        alt: "Estoque de cabelos humanos do Sul da VLR Cabelos",
+      },
+    ],
     url: "https://vlrcabelos.com.br",
     siteName: "VLR Cabelos",
     locale: "pt_BR",
@@ -49,11 +58,17 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="font-sans bg-surface-primary text-hair-900 min-h-screen flex flex-col selection:bg-gold-light selection:text-hair-900">
+        <a
+          href="#conteudo-principal"
+          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-md bg-hair-900 px-4 py-3 text-sm font-semibold text-white shadow-lg transition-transform focus:translate-y-0"
+        >
+          Pular para o conteúdo
+        </a>
         <TrackingPixels />
         <CartProvider>
           <Header />
           <CartDrawer />
-          <main className="flex-1">{children}</main>
+          <main id="conteudo-principal" className="flex-1">{children}</main>
           <Footer />
           <WhatsAppFloatingButton />
         </CartProvider>

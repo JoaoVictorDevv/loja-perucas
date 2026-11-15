@@ -19,11 +19,11 @@ import { SiteSettings } from "@/types/settings";
 export const PLACEHOLDER_SETTINGS: SiteSettings = {
   // Número Oficial confirmado do Instagram @val.cherrii: (21) 99714-3058
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "5521997143058",
-  whatsappDefaultMessage: "Olá! Gostaria de tirar uma dúvida sobre os cabelos da VLR Cabelos.",
+  whatsappDefaultMessage: "Olá! Gostaria de tirar uma dúvida sobre os cabelos humanos do Sul da VLR Cabelos.",
   instagramUrl: "https://www.instagram.com/val.cherrii",
   instagramHandle: "@val.cherrii",
   companyName: "VLR Cabelos",
-  tagline: "Cabelos humanos selecionados, mega hair e transformação.",
+  tagline: "Cabelos humanos do Sul, mega hair e transformação.",
   shippingNotice: "Envio para todo o Brasil",
   confirmedExperience: "Mais de 10 anos de experiência",
 };
@@ -31,37 +31,37 @@ export const PLACEHOLDER_SETTINGS: SiteSettings = {
 export const PLACEHOLDER_CATEGORIES: Category[] = [
   {
     id: "cat-1",
-    slug: "cabelo-brasileiro",
-    name: "Cabelo Brasileiro do Sul",
+    slug: "cabelos-do-sul-naturais",
+    name: "Cabelos do Sul Naturais",
     description: "Cabelos virgens e selecionados, pontas cheias e textura sedosa.",
     order: 1,
   },
   {
     id: "cat-2",
-    slug: "cabelo-russo-europeu",
-    name: "Cabelo Russo / Europeu",
-    description: "Fios finos, ultra sedosos e claros, ideais para loiros e morenas iluminadas.",
+    slug: "loiros-do-sul",
+    name: "Loiros do Sul",
+    description: "Fios do Sul selecionados e clareados para loiros e morenas iluminadas.",
     order: 2,
   },
   {
     id: "cat-3",
-    slug: "mega-hair-fita-adesiva",
-    name: "Mega Hair Fita Adesiva",
-    description: "Aplicação invisível, confortável e de rápida manutenção.",
+    slug: "fita-adesiva-cabelo-do-sul",
+    name: "Fita Adesiva com Cabelo do Sul",
+    description: "Cabelo do Sul preparado para aplicação invisível, confortável e de rápida manutenção.",
     order: 3,
   },
   {
     id: "cat-4",
-    slug: "mega-hair-queratina",
-    name: "Mega Hair Nanocápsulas e Queratina",
-    description: "Fios soltos preparados em mechas finas para máxima distribuição.",
+    slug: "nanocapsulas-queratina-cabelo-do-sul",
+    name: "Nanocápsulas e Queratina com Cabelo do Sul",
+    description: "Fios do Sul preparados em mechas finas para máxima distribuição.",
     order: 4,
   },
   {
     id: "cat-5",
-    slug: "cacheados-ondulados",
-    name: "Cabelos Ondulados e Cacheados",
-    description: "Curvaturas naturais definidas, volume e balanço impecável.",
+    slug: "ondulados-cacheados-do-sul",
+    name: "Ondulados e Cacheados do Sul",
+    description: "Fios do Sul com curvaturas definidas, volume e balanço natural.",
     order: 5,
   },
 ];
@@ -69,13 +69,13 @@ export const PLACEHOLDER_CATEGORIES: Category[] = [
 export const PLACEHOLDER_PRODUCTS: Product[] = [
   {
     id: "prod-1",
-    slug: "cabelo-brasileiro-virgem-castanho-escuro",
-    name: "Cabelo Brasileiro do Sul Virgem - Castanho",
-    category: "cabelo-brasileiro",
+    slug: "cabelo-do-sul-virgem-castanho",
+    name: "Cabelo do Sul Virgem - Castanho",
+    category: "cabelos-do-sul-naturais",
     description:
-      "Cabelo 100% humano brasileiro do sul, de altíssima qualidade, com fios virgens selecionados individualmente. Cutículas alinhadas na mesma direção, proporcionando brilho natural, maciez e caimento impecável. Aceita coloração e descoloração por profissional.",
+      "Cabelo 100% humano do Sul, com fios virgens selecionados individualmente. Cutículas alinhadas na mesma direção, proporcionando brilho natural, maciez e caimento impecável. Aceita coloração e descoloração por profissional.",
     features: [
-      "100% Cabelo Humano Brasileiro do Sul",
+      "100% Cabelo Humano do Sul",
       "Fios virgens e cutículas 100% alinhadas",
       "Pontas densas e cheias de cima a baixo",
       "Sem mistura de fibras sintéticas ou pelos",
@@ -83,17 +83,9 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
     ],
     images: [
       {
-        url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80",
-        alt: "Cabelo Brasileiro do Sul Virgem Castanho - Mecha de luxo",
+        url: "/images/products/cabelo-do-sul-virgem-castanho.png",
+        alt: "Lotes de cabelo humano do Sul virgem em castanho natural",
         isPrimary: true,
-      },
-      {
-        url: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80",
-        alt: "Detalhe da textura e maciez do cabelo brasileiro virgem",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80",
-        alt: "Movimento natural das pontas do cabelo brasileiro",
       },
     ],
     variations: [
@@ -130,7 +122,7 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
       comprimento: "50 a 70 cm",
       cor: "Castanho Natural",
       textura: "Liso / Ondulado",
-      tipoCabelo: "Brasileiro do Sul",
+      tipoCabelo: "Cabelo Humano do Sul",
     },
     status: "active",
     isFeatured: true,
@@ -139,26 +131,22 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
   },
   {
     id: "prod-2",
-    slug: "cabelo-russo-loiro-perolado-premium",
-    name: "Cabelo Russo Loiro Perolado Premium",
-    category: "cabelo-russo-europeu",
+    slug: "cabelo-do-sul-loiro-perolado",
+    name: "Cabelo do Sul Loiro Perolado",
+    category: "loiros-do-sul",
     description:
-      "Fios nobres de origem russa, descoloridos cuidadosamente em processo lento para manter a elasticidade, brilho cristalino e toque sedoso. Ideal para quem busca um loiro puro de alto impacto.",
+      "Fios humanos do Sul selecionados e clareados cuidadosamente para preservar elasticidade, brilho e toque sedoso. Ideal para quem busca um loiro claro de alto impacto.",
     features: [
-      "100% Cabelo Humano Russo",
+      "100% Cabelo Humano do Sul",
       "Processo de clareamento suave e sem danos à fibra",
       "Cutículas seladas com brilho perolado",
       "Sedosidade incomparável ao toque",
     ],
     images: [
       {
-        url: "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=1200&q=80",
-        alt: "Cabelo Russo Loiro Perolado Premium em mechas longas",
+        url: "/images/products/cabelo-do-sul-loiro-perolado.png",
+        alt: "Lotes de cabelo humano do Sul em loiro perolado e champagne",
         isPrimary: true,
-      },
-      {
-        url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80",
-        alt: "Fios loiros em close mostrando caimento natural",
       },
     ],
     variations: [
@@ -187,7 +175,7 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
       comprimento: "55 a 75 cm",
       cor: "Loiro Pérola / Champagne",
       textura: "Liso Sedoso",
-      tipoCabelo: "Russo / Europeu",
+      tipoCabelo: "Cabelo Humano do Sul",
     },
     status: "active",
     isFeatured: true,
@@ -196,12 +184,13 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
   },
   {
     id: "prod-3",
-    slug: "mega-hair-fita-adesiva-morena-iluminada",
-    name: "Mega Hair Fita Adesiva - Morena Iluminada",
-    category: "mega-hair-fita-adesiva",
+    slug: "cabelo-do-sul-fita-adesiva-morena-iluminada",
+    name: "Cabelo do Sul na Fita - Morena Iluminada",
+    category: "fita-adesiva-cabelo-do-sul",
     description:
-      "Kit de mechas com fita invisível ultrafina de poliuretano com nanotecnologia. Permite prender o cabelo sem marcar e distribui o peso homogeneamente para preservar a saúde dos fios originais.",
+      "Cabelo humano do Sul preparado em mechas com fita invisível ultrafina. Permite prender o cabelo sem marcar e distribui o peso de forma homogênea.",
     features: [
+      "100% Cabelo Humano do Sul",
       "Base de micropele ultrafina e flexível",
       "Fita adesiva hipoalergênica de fixação prolongada",
       "Efeito Morena Iluminada em degradê suave",
@@ -209,13 +198,9 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
     ],
     images: [
       {
-        url: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=1200&q=80",
-        alt: "Mega Hair Fita Adesiva Morena Iluminada aplicada com efeito natural",
+        url: "/images/products/cabelo-do-sul-fita-morena-iluminada.png",
+        alt: "Cabelo humano do Sul em fita adesiva com efeito morena iluminada",
         isPrimary: true,
-      },
-      {
-        url: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80",
-        alt: "Detalhe do degradê e brilho das mechas iluminadas",
       },
     ],
     variations: [
@@ -251,7 +236,7 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
       comprimento: "50 e 60 cm",
       cor: "Morena Iluminada (Mel/Avelã)",
       textura: "Liso com movimento",
-      tipoCabelo: "Cabelo Humano Selecionado",
+      tipoCabelo: "Cabelo Humano do Sul",
     },
     status: "active",
     isFeatured: true,
@@ -260,26 +245,22 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
   },
   {
     id: "prod-4",
-    slug: "cabelo-ondulado-natural-brasileiro",
-    name: "Cabelo Ondulado Natural - Brasileiro do Sul",
-    category: "cacheados-ondulados",
+    slug: "cabelo-do-sul-ondulado-natural",
+    name: "Cabelo do Sul Ondulado Natural",
+    category: "ondulados-cacheados-do-sul",
     description:
-      "Ondas naturais elegantes com balanço fluido. Fios encorpados e hidratados, perfeitos para quem deseja volume equilibrado sem aspecto pesado.",
+      "Cabelo humano do Sul com ondas naturais, balanço fluido e fios encorpados. Ideal para quem deseja volume equilibrado sem aspecto pesado.",
     features: [
-      "100% Cabelo Humano Natural",
+      "100% Cabelo Humano do Sul",
       "Ondulação natural sem química de permanente",
       "Cutículas intactas de alta durabilidade",
       "Pode ser escovado ou mantido ondulado após lavagem",
     ],
     images: [
       {
-        url: "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=1200&q=80",
-        alt: "Cabelo Ondulado Natural com brilho e curvatura suave",
+        url: "/images/products/cabelo-do-sul-ondulado-natural.png",
+        alt: "Lotes de cabelo humano do Sul castanho com ondas naturais",
         isPrimary: true,
-      },
-      {
-        url: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80",
-        alt: "Movimento do cabelo ondulado castanho",
       },
     ],
     variations: [
@@ -306,7 +287,7 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
       comprimento: "55 a 65 cm",
       cor: "Castanho / Chocolate",
       textura: "Ondulado Natural",
-      tipoCabelo: "Brasileiro do Sul",
+      tipoCabelo: "Cabelo Humano do Sul",
     },
     status: "active",
     isFeatured: true,
@@ -315,26 +296,23 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
   },
   {
     id: "prod-5",
-    slug: "mega-hair-nanocapsulas-queratina-virgem",
-    name: "Mega Hair Nanocápsulas de Queratina - Virgem",
-    category: "mega-hair-queratina",
+    slug: "cabelo-do-sul-nanocapsulas-queratina",
+    name: "Cabelo do Sul em Nanocápsulas de Queratina",
+    category: "nanocapsulas-queratina-cabelo-do-sul",
     description:
-      "Mechas pré-moldadas em queratina italiana de alta aderência. Cápsulas minúsculas e transparentes que se camuflam totalmente no couro cabeludo.",
+      "Cabelo humano do Sul preparado em mechas com queratina de alta aderência. Cápsulas pequenas e transparentes para uma aplicação discreta.",
     features: [
-      "Queratina italiana legítima que não esfarela",
+      "100% Cabelo Humano do Sul",
+      "Queratina de alta aderência",
       "Pontas seladas mecha a mecha com precisão",
       "Liberdade total para penteados presos",
       "Longa duração com manutenções periódicas",
     ],
     images: [
       {
-        url: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80",
-        alt: "Mechas de Queratina Italiana Virgem para aplicação de mega hair",
+        url: "/images/products/cabelo-do-sul-nanocapsulas-queratina.png",
+        alt: "Mechas de cabelo humano do Sul preparadas em nanocápsulas de queratina",
         isPrimary: true,
-      },
-      {
-        url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80",
-        alt: "Textura dos fios de queratina em close",
       },
     ],
     variations: [
@@ -373,7 +351,7 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
       comprimento: "50 a 70 cm",
       cor: "Diversas tonalidades",
       textura: "Liso Sedoso",
-      tipoCabelo: "Cabelo 100% Humano Selecionado",
+      tipoCabelo: "Cabelo Humano do Sul",
     },
     status: "active",
     isFeatured: false,
@@ -382,21 +360,21 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
   },
   {
     id: "prod-6",
-    slug: "cabelo-cacheado-definido-castanho",
-    name: "Cabelo Cacheado Definido 3A/3B - Castanho",
-    category: "cacheados-ondulados",
+    slug: "cabelo-do-sul-cacheado-3a-3b",
+    name: "Cabelo do Sul Cacheado 3A/3B - Castanho",
+    category: "ondulados-cacheados-do-sul",
     description:
-      "Cachos definidos e nutridos, com curvatura 3A/3B natural. Volume deslumbrante com toque macio e cutículas protegidas.",
+      "Cabelo humano do Sul com cachos definidos, curvatura 3A/3B, volume e toque macio.",
     features: [
-      "100% Cabelo Humano",
+      "100% Cabelo Humano do Sul",
       "Curvatura viva com alta retenção de umidade",
       "Sem ressecamento nas pontas",
       "Ideal para técnicas de nó italiano, fita ou mechas soltas",
     ],
     images: [
       {
-        url: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80",
-        alt: "Cabelo Cacheado Definido Castanho com brilho exuberante",
+        url: "/images/products/cabelo-do-sul-cacheado-3a-3b.png",
+        alt: "Lotes de cabelo humano do Sul castanho com cachos 3A e 3B",
         isPrimary: true,
       },
     ],
@@ -424,7 +402,7 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
       comprimento: "50 e 60 cm",
       cor: "Castanho",
       textura: "Cacheado 3A/3B",
-      tipoCabelo: "Humano Natural",
+      tipoCabelo: "Cabelo Humano do Sul",
     },
     status: "active",
     isFeatured: false,
@@ -437,9 +415,9 @@ export const PLACEHOLDER_CAMPAIGN: Campaign = {
   id: "camp-especial-atendimento",
   title: "Atendimento Exclusivo para Profissionais e Salões",
   subtitle: "Condições Especiais no Atacado e Varejo",
-  text: "Garanta cabelos humanos de primeira linha com atendimento consultivo direto pelo WhatsApp. Enviamos com segurança para todo o Brasil.",
-  desktopImage: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1600&q=80",
-  mobileImage: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
+  text: "Garanta cabelos humanos do Sul com atendimento consultivo direto pelo WhatsApp. Enviamos com segurança para todo o Brasil.",
+  desktopImage: "/images/val-cherri/estoque-instagram-v2.png",
+  mobileImage: "/images/val-cherri/novo-lote-cabelos-do-sul-v2.png",
   buttonText: "Solicitar Tabela no WhatsApp",
   buttonLink: "/catalogo",
   isActive: true,
@@ -451,32 +429,32 @@ export const PLACEHOLDER_GALLERY_RESULTS = [
   {
     id: "res-1",
     imageUrl: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=80",
-    caption: "Alongamento com Cabelo Brasileiro do Sul Virgem - 60cm",
+    caption: "Inspiração de cabelo longo castanho com movimento natural",
   },
   {
     id: "res-2",
     imageUrl: "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=1000&q=80",
-    caption: "Transformação com Loiro Russo Perolado - 65cm",
+    caption: "Inspiração de loiro claro com acabamento luminoso",
   },
   {
     id: "res-3",
     imageUrl: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=1000&q=80",
-    caption: "Mega Hair Fita Adesiva Efeito Morena Iluminada",
+    caption: "Inspiração de morena iluminada em tons quentes",
   },
   {
     id: "res-4",
     imageUrl: "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=1000&q=80",
-    caption: "Preenchimento de pontas e volume com ondulação natural",
+    caption: "Inspiração de ondas naturais com volume equilibrado",
   },
   {
     id: "res-5",
     imageUrl: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1000&q=80",
-    caption: "Distribuição impecável com nanocápsulas de queratina",
+    caption: "Inspiração de fios longos com caimento uniforme",
   },
   {
     id: "res-6",
     imageUrl: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80",
-    caption: "Cachos naturais definidos com movimento e leveza",
+    caption: "Inspiração de cachos definidos com leveza",
   },
 ];
 
@@ -502,10 +480,10 @@ export const PLACEHOLDER_REVIEWS: CustomerReview[] = [
     role: "Especialista em Mega Hair • São Paulo - SP",
     avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
     rating: 5,
-    text: "Trabalho com aplicação de mega hair há 8 anos e encontrar um fornecedor sério de cabelo brasileiro do sul virgem sempre foi o maior desafio do meu salão. Os fios da VLR Cabelos são impecáveis: cutículas preservadas na mesma direção e pontas cheias de verdade. Minhas clientes elogiam o brilho e a naturalidade todos os dias!",
+    text: "Trabalho com aplicação de mega hair há 8 anos e encontrar um fornecedor sério de cabelo do Sul virgem sempre foi o maior desafio do meu salão. Os fios da VLR Cabelos são impecáveis: cutículas preservadas na mesma direção e pontas cheias de verdade. Minhas clientes elogiam o brilho e a naturalidade todos os dias!",
     verified: true,
     date: "Há 2 semanas",
-    productMentioned: "Cabelo Brasileiro do Sul Virgem",
+    productMentioned: "Cabelo do Sul Virgem",
   },
   {
     id: "rev-2",
@@ -535,9 +513,9 @@ export const PLACEHOLDER_REVIEWS: CustomerReview[] = [
     role: "Colorista Profissional • Curitiba - PR",
     avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80",
     rating: 5,
-    text: "O loiro russo perolado é simplesmente espetacular. Fios finos, toque macio de seda e descoloração uniforme sem quebra na fibra. Já fiz vários pedidos consecutivos e o padrão de qualidade sempre se mantém no topo. Recomendo de olhos fechados!",
+    text: "O cabelo do Sul loiro perolado é simplesmente espetacular. Fios finos, toque macio e clareamento uniforme. Já fiz vários pedidos consecutivos e o padrão de qualidade sempre se mantém no topo. Recomendo de olhos fechados!",
     verified: true,
     date: "Há 1 mês",
-    productMentioned: "Cabelo Russo Loiro Perolado",
+    productMentioned: "Cabelo do Sul Loiro Perolado",
   },
 ];

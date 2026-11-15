@@ -5,8 +5,8 @@ export default function PillarsBar() {
   const pillars = [
     {
       icon: Sparkles,
-      title: "Cabelos 100% Humanos",
-      description: "Fios rigorosamente selecionados com cutículas preservadas e caimento natural.",
+      title: "Exclusivamente do Sul",
+      description: "Todos os nossos cabelos humanos são fios do Sul cuidadosamente selecionados.",
     },
     {
       icon: Award,

@@ -10,22 +10,14 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Imagem de Qualidade e Confiança */}
           <div className="lg:col-span-5 order-2 lg:order-1">
-            <div className="relative aspect-[4/5] rounded-lg overflow-hidden border border-border-subtle shadow-card bg-surface-primary">
+            <div className="relative aspect-[1144/1376] rounded-lg overflow-hidden border border-border-subtle shadow-card bg-surface-primary">
               <Image
-                src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1000&q=80"
-                alt="Seleção criteriosa de fios de cabelo humano VLR Cabelos"
+                src="/images/val-cherri/val-cherri-quem-sou-eu-v2.png"
+                alt="Val Cherri, fundadora da VLR Cabelos"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
+                className="object-cover object-center"
               />
-              <div className="absolute bottom-4 left-4 right-4 rounded bg-surface-primary/95 backdrop-blur-sm p-4 border border-border-subtle">
-                <p className="font-serif text-lg font-semibold text-hair-900">
-                  Mais de 10 anos de experiência
-                </p>
-                <p className="text-xs text-hair-600">
-                  Curadoria técnica e atendimento de confiança para todo o Brasil.
-                </p>
-              </div>
             </div>
           </div>
 
@@ -33,19 +25,19 @@ export default function AboutSection() {
           <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
             <div className="inline-block">
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-                Tradição & Excelência Capilar
+                Conheça a especialista
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl text-hair-900 font-medium tracking-tight mt-1">
-                Sobre a VLR Cabelos
+                Por trás da VLR: Val Cherri
               </h2>
             </div>
 
             <p className="text-base text-hair-700 leading-relaxed font-light">
-              Com mais de uma década de atuação no mercado, a VLR Cabelos consolidou-se como referência no fornecimento de <strong>cabelos 100% humanos</strong> e soluções em mega hair de altíssimo padrão.
+              Val Cherri é especialista em <strong>cabelos humanos do Sul</strong> e fornecedora de fios 100% naturais, sem misturas. Paranaense, mãe e empresária, transformou sua experiência no segmento capilar em um atendimento próximo e criterioso.
             </p>
 
             <p className="text-base text-hair-700 leading-relaxed font-light">
-              Atuamos tanto no <strong>atacado</strong> quanto no <strong>varejo</strong>, abastecendo profissionais cabeleireiros, salões de beleza e clientes exigentes que buscam fios selecionados, com cutículas preservadas, pontas cheias e caimento impecável.
+              Há mais de 10 anos, a VLR atende no <strong>atacado</strong> e no <strong>varejo</strong>, oferecendo lotes selecionados para profissionais, salões e clientes finais em todo o Brasil.
             </p>
 
             {/* Lista dos Pilares Oficiais */}

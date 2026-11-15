@@ -28,11 +28,11 @@ export default function Footer() {
                 VLR CABELOS
               </span>
               <p className="text-xs uppercase tracking-[0.2em] text-hair-500">
-                Cabelos Humanos & Mega Hair
+                Cabelos do Sul & Mega Hair
               </p>
             </Link>
             <p className="text-sm text-hair-600 max-w-md leading-relaxed">
-              Trabalhamos exclusivamente com cabelos 100% humanos rigorosamente selecionados para proporcionar naturalidade, confiança e valorização da autoestima feminina. Mais de 10 anos de experiência no mercado capilar.
+              Trabalhamos exclusivamente com cabelos humanos do Sul, selecionados para proporcionar naturalidade, confiança e valorização da autoestima. Mais de 10 anos de experiência no mercado capilar.
             </p>
             <div className="flex items-center space-x-4 pt-2">
               <a
@@ -84,12 +84,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/#galeria" className="text-hair-600 hover:text-gold transition-colors">
-                  Galeria de Resultados
-                </Link>
-              </li>
-              <li>
-                <Link href="/#avaliacoes" className="text-hair-600 hover:text-gold transition-colors">
-                  Depoimentos de Clientes
+                  Inspirações de Estilo
                 </Link>
               </li>
             </ul>

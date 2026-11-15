@@ -78,6 +78,7 @@ export default function FilterBar({
         >
           <Search className="absolute left-3.5 h-4 w-4 text-hair-400 pointer-events-none" />
           <input
+            aria-label="Buscar produtos no catálogo"
             type="text"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
@@ -158,9 +159,10 @@ export default function FilterBar({
 
       {/* Painel de Filtros Específicos (Comprimento, Cor, Textura) */}
       <div
+        aria-busy={isPending}
         className={`${
           mobileFiltersOpen ? "block" : "hidden"
-        } md:block rounded-md border border-border-subtle bg-surface-card p-5 shadow-sm transition-all`}
+        } md:block rounded-md border border-border-subtle bg-surface-card p-5 shadow-sm transition-opacity ${isPending ? "opacity-60" : "opacity-100"}`}
       >
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {/* Filtro de Comprimento */}
@@ -223,7 +225,7 @@ export default function FilterBar({
 
         {/* Linha de Rodapé dos Filtros: Total e Limpar */}
         <div className="mt-4 pt-3 border-t border-border-subtle flex items-center justify-between text-xs">
-          <span className="text-hair-600 font-medium">
+          <span className="text-hair-600 font-medium" aria-live="polite">
             {isPending ? "Atualizando..." : `Exibindo ${totalResults} ${totalResults === 1 ? "produto" : "produtos"}`}
           </span>
 

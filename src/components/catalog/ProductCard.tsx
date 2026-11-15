@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Plus, Eye, Check } from "lucide-react";
+import { Plus, ArrowRight, Check } from "lucide-react";
 import { Product } from "@/types/product";
 import { useCart } from "@/context/CartContext";
 import { trackConversionEvent } from "@/lib/analytics";
@@ -57,8 +57,7 @@ export default function ProductCard({ product, priorityImage = false }: ProductC
         href={`/produto/${product.slug}`}
         onClick={handleDetailsClick}
         className="relative aspect-[4/5] w-full overflow-hidden bg-surface-secondary"
-        tabIndex={-1}
-        aria-hidden="true"
+        aria-label={`Ver detalhes de ${product.name}`}
       >
         {primaryImg ? (
           <Image
@@ -87,7 +86,7 @@ export default function ProductCard({ product, priorityImage = false }: ProductC
       {/* Conteúdo do Card */}
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-1 flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-hair-500">
-          <span>{product.attributes.tipoCabelo || "100% Cabelo Humano"}</span>
+          <span>{product.attributes.tipoCabelo || "Cabelo Humano do Sul"}</span>
           {product.attributes.comprimento && (
             <>
               <span>•</span>
@@ -115,39 +114,31 @@ export default function ProductCard({ product, priorityImage = false }: ProductC
         </div>
 
         {product.features && product.features.length > 0 && (
-          <ul className="mb-5 space-y-1 text-xs text-hair-600 line-clamp-2">
+          <ul className="mb-5 space-y-1.5 text-xs text-hair-600">
             {product.features.slice(0, 2).map((feat, idx) => (
               <li key={idx} className="flex items-center gap-1.5">
                 <Check className="h-3 w-3 text-gold shrink-0" />
-                <span className="truncate">{feat}</span>
+                <span className="line-clamp-1">{feat}</span>
               </li>
             ))}
           </ul>
         )}
 
         {/* Ações */}
-        <div className="mt-auto grid grid-cols-2 gap-2 pt-2 border-t border-border-subtle">
-          <Link
-            href={`/produto/${product.slug}`}
-            onClick={handleDetailsClick}
-            className="touch-target flex items-center justify-center gap-1.5 rounded-sm border border-border-strong bg-transparent px-3 py-2 text-xs font-medium text-hair-800 hover:bg-champagne-100 hover:text-hair-900 transition-colors"
-          >
-            <Eye className="h-3.5 w-3.5" />
-            <span>Detalhes</span>
-          </Link>
-
+        <div className="mt-auto border-t border-border-subtle pt-3">
           {hasRequiredVariations ? (
             <Link
               href={`/produto/${product.slug}`}
               onClick={handleDetailsClick}
-              className="touch-target flex items-center justify-center gap-1.5 rounded-sm bg-hair-900 px-3 py-2 text-xs font-semibold text-surface-primary hover:bg-gold transition-colors"
+              className="touch-target flex w-full items-center justify-center gap-2 rounded-sm bg-hair-900 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-surface-primary transition-colors hover:bg-gold"
             >
-              <span>Escolher</span>
+              <span>Ver opções</span>
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           ) : (
             <button
               onClick={handleQuickAdd}
-              className="touch-target flex items-center justify-center gap-1.5 rounded-sm bg-hair-900 px-3 py-2 text-xs font-semibold text-surface-primary hover:bg-gold transition-colors"
+              className="touch-target flex w-full items-center justify-center gap-1.5 rounded-sm bg-hair-900 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-surface-primary hover:bg-gold transition-colors"
               aria-label={`Adicionar ${product.name} ao carrinho`}
             >
               <Plus className="h-3.5 w-3.5" />

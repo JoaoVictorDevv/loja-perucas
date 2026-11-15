@@ -1,16 +1,19 @@
 import { CartItem } from "@/types/cart";
+import { sanitizePlainText } from "./security";
 
 /**
  * Limite seguro de caracteres para URL do WhatsApp Web e Mobile (wa.me)
  */
 export const WA_URL_SAFE_CHAR_LIMIT = 1500;
+const DEFAULT_WHATSAPP_NUMBER = "5521997143058";
 
 /**
  * Sanitiza o número do WhatsApp removendo espaços, traços, parênteses e o sinal '+'.
  * Ex: "+55 (11) 99999-9999" -> "5511999999999"
  */
 export function sanitizeWhatsAppNumber(phone: string): string {
-  return phone.replace(/\D/g, "");
+  const digits = phone.replace(/\D/g, "").slice(0, 15);
+  return /^\d{10,15}$/.test(digits) ? digits : DEFAULT_WHATSAPP_NUMBER;
 }
 
 /**
@@ -22,23 +25,25 @@ export function buildWhatsAppCartMessage(items: CartItem[]): string {
     return "";
   }
 
-  const header = "Olá! Gostaria de solicitar um orçamento dos seguintes produtos:\n\n*Meu pedido — VLR Cabelos*\n";
+  const header = "Olá! Gostaria de solicitar um orçamento dos seguintes cabelos do Sul:\n\n*Meu pedido — VLR Cabelos*\n";
 
   const itemsList = items
+    .slice(0, 50)
     .map((item, index) => {
-      let lines = `${index + 1}. ${item.productName}\n`;
+      let lines = `${index + 1}. ${sanitizePlainText(item.productName, 120)}\n`;
 
       // Variações selecionadas (Comprimento, Cor, Textura etc.)
       if (item.selectedVariations) {
-        Object.entries(item.selectedVariations).forEach(([key, val]) => {
+        Object.entries(item.selectedVariations).slice(0, 10).forEach(([key, val]) => {
           if (val && String(val).trim() !== "") {
-            lines += `   - ${key}: ${val}\n`;
+            lines += `   - ${sanitizePlainText(key, 40)}: ${sanitizePlainText(val, 80)}\n`;
           }
         });
       }
 
       // Quantidade
-      lines += `   - Quantidade: ${item.quantity} ${item.quantity > 1 ? "unidades" : "unidade"}\n`;
+      const quantity = Math.min(99, Math.max(1, Math.trunc(item.quantity)));
+      lines += `   - Quantidade: ${quantity} ${quantity > 1 ? "unidades" : "unidade"}\n`;
 
       return lines;
     })
@@ -84,7 +89,7 @@ export function generateWhatsAppOrderLink(
 export function generateGeneralWhatsAppLink(phone: string, message?: string): string {
   const cleanPhone = sanitizeWhatsAppNumber(phone);
   const defaultText =
-    message ||
-    "Olá! Gostaria de tirar uma dúvida sobre os cabelos humanos da VLR Cabelos.";
+    sanitizePlainText(message, 500) ||
+    "Olá! Gostaria de tirar uma dúvida sobre os cabelos humanos do Sul da VLR Cabelos.";
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(defaultText)}`;
 }

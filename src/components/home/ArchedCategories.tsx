@@ -10,30 +10,30 @@ export default function ArchedCategories() {
   const categories = [
     {
       id: "cat-brasileiro",
-      name: "Brasileiro do Sul",
-      subtitle: "Fios virgens e pontas cheias",
-      slug: "cabelo-brasileiro",
+      name: "Naturais do Sul",
+      subtitle: "Fios virgens, castanhos e pontas cheias",
+      slug: "cabelos-do-sul-naturais",
       imageUrl: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
     },
     {
-      id: "cat-russo",
-      name: "Russo / Europeu",
-      subtitle: "Sedosidade e loiros refinados",
-      slug: "cabelo-russo-europeu",
+      id: "cat-loiros-sul",
+      name: "Loiros do Sul",
+      subtitle: "Fios selecionados e clareados com cuidado",
+      slug: "loiros-do-sul",
       imageUrl: "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=800&q=80",
     },
     {
       id: "cat-fita",
-      name: "Fita Adesiva",
-      subtitle: "Aplicação invisível e confortável",
-      slug: "mega-hair-fita-adesiva",
+      name: "Fita com Cabelo do Sul",
+      subtitle: "Aplicação discreta e confortável",
+      slug: "fita-adesiva-cabelo-do-sul",
       imageUrl: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=80",
     },
     {
       id: "cat-queratina",
-      name: "Nanocápsulas & Queratina",
+      name: "Queratina com Cabelo do Sul",
       subtitle: "Distribuição mecha a mecha",
-      slug: "mega-hair-queratina",
+      slug: "nanocapsulas-queratina-cabelo-do-sul",
       imageUrl: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80",
     },
   ];
@@ -56,10 +56,10 @@ export default function ArchedCategories() {
               <span>Nossa Curadoria</span>
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-hair-900 font-medium tracking-tight">
-              Fios Nobres Para a Sua Transformação
+              Cabelos do Sul Para a Sua Transformação
             </h2>
             <p className="text-sm sm:text-base text-hair-600 font-light leading-relaxed">
-              Trabalhamos exclusivamente com cabelos humanos rigorosamente selecionados. Escolha a linha ideal para o seu método de aplicação.
+              Nossa curadoria é exclusiva de cabelos humanos do Sul. Escolha a textura, tonalidade e preparação ideal para o seu método de aplicação.
             </p>
           </div>
 

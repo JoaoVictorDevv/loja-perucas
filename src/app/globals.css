@@ -45,6 +45,14 @@
   --color-whatsapp-hover: #1EBE5D;
 }
 
+.brand-paper {
+  background-color: var(--color-bg-secondary);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(182, 141, 64, 0.10), transparent 28%),
+    radial-gradient(circle at 88% 82%, rgba(84, 65, 54, 0.08), transparent 30%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.42), transparent 45%);
+}
+
 /* ==========================================================================
    RESET & TIPOGRAFIA
    ========================================================================== */

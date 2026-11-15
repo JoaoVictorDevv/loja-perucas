@@ -196,7 +196,7 @@ export default function ProductDetailView({
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>100% Cabelo Humano Selecionado</span>
+              <span>Cabelo Humano do Sul</span>
             </div>
 
             <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-hair-900 font-medium tracking-tight">
@@ -341,7 +341,7 @@ export default function ProductDetailView({
             </div>
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-gold shrink-0" />
-              <span>Cabelo 100% Humano Selecionado</span>
+              <span>Cabelo Humano do Sul</span>
             </div>
           </div>
         </div>

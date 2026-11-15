@@ -9,16 +9,14 @@ import EditorialBanner from "@/components/home/EditorialBanner";
 import AboutSection from "@/components/home/AboutSection";
 import Differentials from "@/components/home/Differentials";
 import ResultsGallery from "@/components/home/ResultsGallery";
-import CustomerReviews from "@/components/home/CustomerReviews";
 import ContactSection from "@/components/home/ContactSection";
 import ProductCard from "@/components/catalog/ProductCard";
-import { getProducts, getActiveCampaign, getCustomerReviews } from "@/lib/dataService";
+import { getProducts, getActiveCampaign } from "@/lib/dataService";
 
 export default async function HomePage() {
-  const [featuredProducts, activeCampaign, customerReviews] = await Promise.all([
+  const [featuredProducts, activeCampaign] = await Promise.all([
     getProducts({ featuredOnly: true }),
     getActiveCampaign(),
-    getCustomerReviews(),
   ]);
 
   return (
@@ -92,13 +90,10 @@ export default async function HomePage() {
       {/* 8. Nossos Diferenciais */}
       <Differentials />
 
-      {/* 9. Galeria de Resultados com Lightbox */}
+      {/* 9. Galeria de inspirações com Lightbox */}
       <ResultsGallery />
 
-      {/* 10. Avaliações e Depoimentos de Clientes (Reviews) */}
-      <CustomerReviews reviews={customerReviews} />
-
-      {/* 11. Card de Chamada Final para Ação */}
+      {/* 10. Card de Chamada Final para Ação */}
       <ContactSection />
     </div>
   );

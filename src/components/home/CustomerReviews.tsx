@@ -58,7 +58,7 @@ export default function CustomerReviews({ reviews }: CustomerReviewsProps) {
             <span className="hidden sm:inline text-hair-300">•</span>
             <span className="font-medium text-hair-800">Mais de 10 anos de mercado</span>
             <span className="hidden sm:inline text-hair-300">•</span>
-            <span className="font-medium text-hair-800">Cabelos 100% Humanos Selecionados</span>
+            <span className="font-medium text-hair-800">Cabelos Humanos do Sul</span>
           </div>
         </div>
 

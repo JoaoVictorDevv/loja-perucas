@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { X, Trash2, Plus, Minus, AlertCircle, Copy, Check } from "lucide-react";
+import { X, Trash2, Plus, Minus, AlertCircle, Copy, Check, MessageCircle } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/Icons";
 import { useCart } from "@/context/CartContext";
 import { generateWhatsAppOrderLink } from "@/lib/whatsapp";
@@ -25,6 +25,7 @@ export default function CartDrawer() {
 
   const [copied, setCopied] = useState(false);
   const drawerRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   // Fecha o drawer com a tecla ESC e previne scroll de fundo quando aberto
   useEffect(() => {
@@ -37,6 +38,7 @@ export default function CartDrawer() {
     if (isDrawerOpen) {
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", handleKeyDown);
+      requestAnimationFrame(() => closeButtonRef.current?.focus());
     } else {
       document.body.style.overflow = "";
     }
@@ -92,6 +94,7 @@ export default function CartDrawer() {
             </span>
           </div>
           <button
+            ref={closeButtonRef}
             onClick={closeDrawer}
             className="touch-target rounded-full p-2 text-hair-700 hover:bg-champagne-100 hover:text-hair-900 transition-colors"
             aria-label="Fechar carrinho"
@@ -119,7 +122,7 @@ export default function CartDrawer() {
               </div>
               <p className="font-serif text-xl text-hair-900 mb-2">Seu carrinho está vazio</p>
               <p className="text-sm text-hair-500 max-w-xs mb-6">
-                Explore nosso catálogo de cabelos 100% humanos e adicione os produtos desejados.
+                Explore nosso catálogo de cabelos humanos do Sul e adicione os produtos desejados.
               </p>
               <Link
                 href="/catalogo"

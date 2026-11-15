@@ -92,7 +92,7 @@ export default function CarrinhoPage() {
               Seu carrinho está vazio
             </h2>
             <p className="text-sm text-hair-500 font-light max-w-sm mx-auto">
-              Navegue pelo nosso catálogo de cabelos 100% humanos e adicione mechas, fitas ou nanocápsulas para orçar.
+              Navegue pelo nosso catálogo exclusivo de cabelos humanos do Sul e adicione os fios desejados para orçar.
             </p>
             <div className="pt-2">
               <Link

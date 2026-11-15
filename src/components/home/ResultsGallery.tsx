@@ -1,147 +1,96 @@
-"use client";
-
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Image from "next/image";
-import { X, ZoomIn, ChevronLeft, ChevronRight } from "lucide-react";
-import { PLACEHOLDER_GALLERY_RESULTS } from "@/data/placeholders";
+import { ArrowUpRight, CheckCircle2, PackageCheck } from "lucide-react";
+import { CONFIRMED_INFO } from "@/data/confirmedInfo";
+import { InstagramIcon } from "@/components/common/Icons";
+
+const cleanStockImages = [
+  {
+    src: "/images/products/cabelo-do-sul-loiro-perolado.png",
+    alt: "Cabelo humano do Sul em loiro perolado",
+  },
+  {
+    src: "/images/products/cabelo-do-sul-fita-morena-iluminada.png",
+    alt: "Cabelo humano do Sul em fita morena iluminada",
+  },
+  {
+    src: "/images/products/cabelo-do-sul-ondulado-natural.png",
+    alt: "Cabelo humano do Sul com ondas naturais",
+  },
+  {
+    src: "/images/products/cabelo-do-sul-cacheado-3a-3b.png",
+    alt: "Cabelo humano do Sul com cachos 3A e 3B",
+  },
+];
 
 export default function ResultsGallery() {
-  const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
-
-  const images = PLACEHOLDER_GALLERY_RESULTS;
-
-  // Fechamento e navegação com teclado no Lightbox
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (selectedImageIndex === null) return;
-
-      if (e.key === "Escape") {
-        setSelectedImageIndex(null);
-      } else if (e.key === "ArrowRight") {
-        setSelectedImageIndex((prev) => (prev !== null ? (prev + 1) % images.length : null));
-      } else if (e.key === "ArrowLeft") {
-        setSelectedImageIndex((prev) =>
-          prev !== null ? (prev - 1 + images.length) % images.length : null
-        );
-      }
-    };
-
-    if (selectedImageIndex !== null) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "";
-    }
-
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [selectedImageIndex, images.length]);
-
   return (
-    <section id="galeria" className="scroll-mt-24 py-20 bg-surface-secondary">
+    <section id="galeria" className="brand-paper scroll-mt-24 border-y border-border-subtle py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
-            Transformações Reais
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl text-hair-900 font-medium tracking-tight">
-            Galeria de Resultados
-          </h2>
-          <p className="text-sm text-hair-600 font-light">
-            Veja a naturalidade, caimento e brilho dos nossos cabelos 100% humanos aplicados. Clique em qualquer foto para ampliar.
-          </p>
-        </div>
-
-        {/* Grid de Imagens */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-          {images.map((item, idx) => (
-            <button
-              key={item.id}
-              onClick={() => setSelectedImageIndex(idx)}
-              className="group relative aspect-[4/5] w-full overflow-hidden rounded-md bg-surface-primary border border-border-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-gold text-left"
-              aria-label={`Ampliar foto: ${item.caption}`}
-            >
-              <Image
-                src={item.imageUrl}
-                alt={item.caption}
-                fill
-                sizes="(max-width: 640px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-hair-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <span className="touch-target rounded-full bg-surface-primary/90 p-3 text-hair-900 shadow-md">
-                  <ZoomIn className="h-5 w-5" />
-                </span>
-              </div>
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-hair-900/80 to-transparent p-3 text-surface-primary text-xs font-medium">
-                <p className="truncate">{item.caption}</p>
-              </div>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Lightbox Modal Acessível */}
-      {selectedImageIndex !== null && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-hair-900/90 backdrop-blur-md p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Visualização ampliada da foto"
-        >
-          {/* Botão Fechar */}
-          <button
-            onClick={() => setSelectedImageIndex(null)}
-            className="touch-target absolute top-6 right-6 rounded-full bg-surface-primary/20 p-2.5 text-white hover:bg-surface-primary/40 transition-colors z-20"
-            aria-label="Fechar ampliação"
-          >
-            <X className="h-6 w-6" />
-          </button>
-
-          {/* Botão Anterior */}
-          <button
-            onClick={() =>
-              setSelectedImageIndex((prev) =>
-                prev !== null ? (prev - 1 + images.length) % images.length : null
-              )
-            }
-            className="touch-target absolute left-4 sm:left-8 rounded-full bg-surface-primary/20 p-3 text-white hover:bg-surface-primary/40 transition-colors z-20"
-            aria-label="Foto anterior"
-          >
-            <ChevronLeft className="h-6 w-6" />
-          </button>
-
-          {/* Imagem Ampliada com Legenda */}
-          <div className="relative max-h-[85vh] max-w-4xl w-full flex flex-col items-center">
-            <div className="relative h-[65vh] w-full">
-              <Image
-                src={images[selectedImageIndex].imageUrl}
-                alt={images[selectedImageIndex].caption}
-                fill
-                className="object-contain"
-                sizes="100vw"
-                priority
-              />
-            </div>
-            <p className="mt-4 text-center text-sm font-medium text-surface-primary max-w-md">
-              {images[selectedImageIndex].caption}
-            </p>
+        <div className="grid items-stretch gap-8 lg:grid-cols-12">
+          <div className="relative min-h-[520px] overflow-hidden rounded-[2rem] border border-border-subtle bg-hair-900 shadow-card lg:col-span-5">
+            <Image
+              src="/images/products/cabelo-do-sul-virgem-castanho.png"
+              alt="Lotes de cabelo humano do Sul virgem em castanho natural"
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover object-center"
+            />
           </div>
 
-          {/* Botão Próximo */}
-          <button
-            onClick={() =>
-              setSelectedImageIndex((prev) => (prev !== null ? (prev + 1) % images.length : null))
-            }
-            className="touch-target absolute right-4 sm:right-8 rounded-full bg-surface-primary/20 p-3 text-white hover:bg-surface-primary/40 transition-colors z-20"
-            aria-label="Próxima foto"
-          >
-            <ChevronRight className="h-6 w-6" />
-          </button>
+          <div className="flex flex-col justify-center lg:col-span-7">
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Direto do Instagram</span>
+            <h2 className="mt-3 max-w-2xl font-serif text-4xl font-medium leading-tight text-hair-900 sm:text-5xl">
+              O estoque que você vê é o estoque da Val
+            </h2>
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-hair-600 sm:text-base">
+              Lotes reais de cabelos humanos do Sul, apresentados com transparência no Instagram. Texturas, tonalidades e quantidades podem variar conforme a disponibilidade.
+            </p>
+
+            <div className="mt-8 grid aspect-[2/1] grid-cols-4 overflow-hidden rounded-2xl border border-border-subtle bg-surface-card shadow-card sm:aspect-[4.4/1]">
+              {cleanStockImages.map((image) => (
+                <div key={image.src} className="relative min-w-0 border-r border-white/60 last:border-r-0">
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="(max-width: 640px) 25vw, (max-width: 1024px) 25vw, 15vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-7 grid gap-3 sm:grid-cols-2">
+              <div className="flex items-start gap-3 rounded-xl border border-border-subtle bg-surface-card/80 p-4">
+                <PackageCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+                <div>
+                  <h3 className="text-sm font-semibold text-hair-900">Lotes renovados</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-hair-500">Consulte disponibilidade, comprimento e gramatura pelo WhatsApp.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 rounded-xl border border-border-subtle bg-surface-card/80 p-4">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+                <div>
+                  <h3 className="text-sm font-semibold text-hair-900">Sem misturas</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-hair-500">Fios 100% naturais selecionados pela especialista.</p>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href={CONFIRMED_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="touch-target mt-7 inline-flex w-fit items-center gap-2 rounded-full border border-border-strong bg-surface-card px-5 py-3 text-xs font-semibold uppercase tracking-wider text-hair-900 transition-colors hover:border-gold hover:text-gold"
+            >
+              <InstagramIcon className="h-4 w-4" />
+              Ver estoque no Instagram
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }
