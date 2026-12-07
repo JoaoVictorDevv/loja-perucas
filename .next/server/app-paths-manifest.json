@@ -1,8 +1,0 @@
-{
-  "/_global-error/page": "app/_global-error/page.js",
-  "/_not-found/page": "app/_not-found/page.js",
-  "/carrinho/page": "app/carrinho/page.js",
-  "/catalogo/page": "app/catalogo/page.js",
-  "/page": "app/page.js",
-  "/produto/[slug]/page": "app/produto/[slug]/page.js"
-}
