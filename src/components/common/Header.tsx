@@ -3,150 +3,167 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShoppingBag, Menu, X, Truck } from "lucide-react";
-import { WhatsAppIcon } from "@/components/common/Icons";
+import { ShoppingBag, Menu, X, ArrowRight } from "lucide-react";
+import { WhatsAppIcon, InstagramIcon } from "@/components/common/Icons";
 import { useCart } from "@/context/CartContext";
 import { PLACEHOLDER_SETTINGS } from "@/data/placeholders";
+import { CONFIRMED_INFO } from "@/data/confirmedInfo";
+import { WHATSAPP_MESSAGES } from "@/data/audiences";
+import { SEASONAL_CAMPAIGN, isSeasonalCampaignActive } from "@/data/seasonalCampaign";
 import { generateGeneralWhatsAppLink } from "@/lib/whatsapp";
 import { trackConversionEvent } from "@/lib/analytics";
 
+const NAV_LINKS = [
+  { label: "Para você", href: "/varejo" },
+  { label: "Atacado", href: "/atacado" },
+  { label: "Catálogo", href: "/catalogo" },
+  { label: "Sobre a Val", href: "/#sobre" },
+];
+
 export default function Header() {
   const { totalCount, openDrawer } = useCart();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
-
-  const navLinks = [
-    { label: "Início", href: "/" },
-    { label: "Catálogo", href: "/catalogo" },
-    { label: "Sobre", href: "/#sobre" },
-    { label: "Resultados", href: "/#galeria" },
-    { label: "Contato", href: "/#contato" },
-  ];
+  const festive = isSeasonalCampaignActive();
+  const waLink = generateGeneralWhatsAppLink(
+    PLACEHOLDER_SETTINGS.whatsappNumber,
+    WHATSAPP_MESSAGES.general
+  );
 
   useEffect(() => {
-    setMobileMenuOpen(false);
+    setMenuOpen(false);
   }, [pathname]);
 
-  const waLink = generateGeneralWhatsAppLink(PLACEHOLDER_SETTINGS.whatsappNumber);
+  // Trava a rolagem da página enquanto o menu do celular está aberto
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  const isActive = (href: string) => href !== "/#sobre" && pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border-subtle bg-surface-primary/95 backdrop-blur-md">
-      <div className="bg-hair-900 px-4 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-champagne-100 sm:text-xs">
-        <span className="inline-flex items-center gap-2">
-          <Truck className="h-3.5 w-3.5 text-gold-light" />
-          Envio para todo o Brasil · Atacado e varejo
-        </span>
-      </div>
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Logo / Marca */}
+    <header className="sticky top-0 z-40 w-full">
+      {/* Faixa de anúncio: campanha de festas no varejo ou aviso de envio */}
+      {festive ? (
         <Link
-          href="/"
-          className="group flex flex-col focus:outline-none"
-          aria-label="VLR Cabelos - Página Inicial"
+          href="/varejo"
+          className="festive-bg block px-4 py-2.5 text-center text-[13px] text-champagne-100 transition-colors hover:text-white"
         >
-          <span className="whitespace-nowrap font-serif text-2xl font-bold leading-none tracking-[0.12em] text-hair-900 transition-colors group-hover:text-gold">
-            VLR CABELOS
-          </span>
-          <span className="mt-1 hidden text-[9px] uppercase tracking-[0.22em] text-hair-500 sm:block">
-            Cabelos do Sul & mega hair
+          <span className="inline-flex items-center gap-1.5">
+            {SEASONAL_CAMPAIGN.announcement}
+            <ArrowRight className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
           </span>
         </Link>
+      ) : (
+        <div className="bg-hair-900 px-4 py-2.5 text-center text-[13px] text-champagne-100">
+          {CONFIRMED_INFO.shippingNotice} · Varejo e atacado
+        </div>
+      )}
 
-        {/* Navegação Desktop */}
-        <nav
-          className="hidden items-center gap-6 lg:flex"
-          aria-label="Navegação Principal"
-        >
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className={`relative py-2 text-sm font-medium tracking-wide transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-gold after:transition-transform ${
-                pathname === link.href
-                  ? "text-hair-900 after:scale-x-100"
-                  : "text-hair-700 after:scale-x-0 hover:text-gold hover:after:scale-x-100"
-              }`}
+      <div className="border-b border-border-subtle bg-surface-primary/90 backdrop-blur-md">
+        <div className="container-page flex h-16 items-center justify-between gap-4 lg:h-[72px]">
+          <Link href="/" className="flex flex-col leading-none" aria-label="VLR Cabelos — página inicial">
+            <span className="font-serif text-[26px] tracking-[0.04em] text-hair-900">VLR Cabelos</span>
+            <span className="mt-0.5 hidden text-[11px] text-hair-500 sm:block">Cabelo humano do Sul</span>
+          </Link>
+
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Navegação principal">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={`text-[15px] transition-colors ${
+                  isActive(link.href) ? "text-hair-900" : "text-hair-600 hover:text-hair-900"
+                }`}
+              >
+                <span className={isActive(link.href) ? "border-b border-hair-900 pb-1" : ""}>{link.label}</span>
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-1 sm:gap-2">
+            <a
+              href={waLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackConversionEvent("Contact", { location: "Header_Desktop", cta: "Falar com a Val" })}
+              className="btn-outline hidden min-h-[40px] px-4 text-sm xl:inline-flex"
             >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+              <WhatsAppIcon className="h-4 w-4 text-whatsapp" />
+              Falar com a Val
+            </a>
 
-        {/* Ações: WhatsApp Rápido + Botão de Carrinho + Hamburguer Mobile */}
-        <div className="flex items-center space-x-3 sm:space-x-4">
-          {/* Link direto WhatsApp no Header (Desktop) */}
-          <a
-            href={waLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => {
-              trackConversionEvent("Contact", {
-                location: "Header_Desktop",
-                cta: "Falar com Consultora",
-              });
-            }}
-            className="hidden xl:inline-flex items-center gap-2 rounded-full border border-border-strong/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-hair-800 transition-colors hover:border-whatsapp hover:text-whatsapp"
-          >
-            <WhatsAppIcon className="h-4 w-4 text-whatsapp" />
-            <span>Falar com Consultora</span>
-          </a>
+            <button
+              onClick={openDrawer}
+              className="touch-target relative rounded-full text-hair-900 transition-colors hover:bg-champagne-100"
+              aria-label={`Abrir pedido com ${totalCount} ${totalCount === 1 ? "item" : "itens"}`}
+            >
+              <ShoppingBag className="h-[22px] w-[22px]" strokeWidth={1.6} />
+              {totalCount > 0 && (
+                <span className="absolute right-1 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-hair-900 px-1 text-[11px] font-medium text-white">
+                  {totalCount}
+                </span>
+              )}
+            </button>
 
-          {/* Botão de Carrinho com Contador Reativo */}
-          <button
-            onClick={openDrawer}
-            className="touch-target relative rounded-full p-2.5 text-hair-900 hover:bg-champagne-100 hover:text-gold transition-colors"
-            aria-label={`Abrir carrinho com ${totalCount} itens`}
-          >
-            <ShoppingBag className="h-5 w-5" />
-            {totalCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-white shadow-sm animate-pulse-slow">
-                {totalCount}
-              </span>
-            )}
-          </button>
-
-          {/* Botão Hambúrguer Mobile */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="touch-target rounded-full p-2 text-hair-900 hover:bg-champagne-100 lg:hidden"
-            aria-label={mobileMenuOpen ? "Fechar menu móvel" : "Abrir menu móvel"}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+            <button
+              onClick={() => setMenuOpen((open) => !open)}
+              className="touch-target rounded-full text-hair-900 transition-colors hover:bg-champagne-100 lg:hidden"
+              aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={menuOpen}
+              aria-controls="menu-celular"
+            >
+              {menuOpen ? <X className="h-6 w-6" strokeWidth={1.6} /> : <Menu className="h-6 w-6" strokeWidth={1.6} />}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Menu Mobile */}
-      {mobileMenuOpen && (
-        <div className="border-b border-border-subtle bg-surface-primary px-4 py-5 shadow-lg lg:hidden">
-          <nav className="mx-auto flex max-w-7xl flex-col" aria-label="Navegação móvel">
-            {navLinks.map((link) => (
+      {/* Menu do celular: tela cheia, links grandes e as duas jornadas em destaque */}
+      {menuOpen && (
+        <div
+          id="menu-celular"
+          className="fixed inset-x-0 bottom-0 top-[104px] z-40 overflow-y-auto bg-surface-primary lg:hidden"
+        >
+          <nav className="container-page flex flex-col py-6" aria-label="Navegação do celular">
+            {NAV_LINKS.map((link) => (
               <Link
-                key={link.label}
+                key={link.href}
                 href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="border-b border-border-subtle/70 py-3 text-base font-medium text-hair-800 hover:text-gold"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-between border-b border-border-subtle py-4 font-serif text-[28px] text-hair-900"
               >
                 {link.label}
+                <ArrowRight className="h-5 w-5 text-hair-400" strokeWidth={1.6} />
               </Link>
             ))}
-            <div className="pt-2">
+
+            <div className="mt-8 space-y-3">
               <a
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => {
-                  trackConversionEvent("Contact", {
-                    location: "Header_Mobile_Menu",
-                    cta: "Fale conosco pelo WhatsApp",
-                  });
-                  setMobileMenuOpen(false);
+                  trackConversionEvent("Contact", { location: "Header_Mobile_Menu", cta: "Falar com a Val" });
+                  setMenuOpen(false);
                 }}
-                className="touch-target w-full flex items-center justify-center gap-2 rounded-sm bg-whatsapp px-4 py-3 text-sm font-semibold text-white shadow-sm"
+                className="btn-whatsapp w-full"
               >
-                <WhatsAppIcon className="h-4 w-4" />
-                Fale conosco pelo WhatsApp
+                <WhatsAppIcon className="h-5 w-5" />
+                Falar com a Val no WhatsApp
+              </a>
+              <a
+                href={CONFIRMED_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline w-full"
+              >
+                <InstagramIcon className="h-5 w-5" />
+                Ver o estoque no Instagram
               </a>
             </div>
           </nav>

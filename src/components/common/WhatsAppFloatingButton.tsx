@@ -26,7 +26,7 @@ export default function WhatsAppFloatingButton() {
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleClick}
-        className="touch-target fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-floating hover:bg-whatsapp-hover hover:scale-105 active:scale-95 transition-all duration-200"
+        className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 lg:flex items-center justify-center rounded-full bg-whatsapp text-white shadow-floating hover:bg-whatsapp-hover hover:scale-105 active:scale-95 transition-all duration-200"
         aria-label="Abrir conversa no WhatsApp da VLR Cabelos"
         title="Fale conosco pelo WhatsApp"
       >

@@ -4,64 +4,63 @@
 
 :root {
   /* ==========================================================================
-     VLR CABELOS - PALETA DE DESIGN TOKENS
-     Personalizável pelo cliente. Tons: Off-white, Bege Claro, Champagne, Dourado e Marrom.
+     VLR CABELOS — TOKENS DE DESIGN
+     Paleta: marfim, areia, champagne, dourado suave e marrons de cabelo natural.
+     Troque os valores aqui para recalibrar o site inteiro (ex.: quando o logo final chegar).
      ========================================================================== */
-  
-  /* Fundos e Superfícies */
-  --color-bg-primary: #FCFAF7;       /* Off-white nobre e luminoso */
-  --color-bg-secondary: #F5EFEB;     /* Bege claro suave */
-  --color-bg-card: #FFFFFF;          /* Branco puro para cartões com relevo */
-  --color-bg-elevated: #FAF6F2;      /* Bege delicado para popovers e drawers */
-  
-  /* Champagne & Tons Quentes */
-  --color-champagne-50: #FAF5F0;
-  --color-champagne-100: #F3EAE1;
-  --color-champagne-200: #E7D8CA;
-  --color-champagne-300: #D8C3B1;
-  
-  /* Dourado Suave de Joalheria */
-  --color-gold-light: #DFC78C;
-  --color-gold: #B68D40;             /* Dourado nobre com contraste AA em texto médio/grande */
-  --color-gold-dark: #8F6924;
-  
-  /* Tons de Cabelo (Marrom e Ébano Natural) */
-  --color-hair-50: #F8F5F2;
-  --color-hair-100: #ECE4DE;
-  --color-hair-200: #DACBC1;
-  --color-hair-300: #C2AEA0;
-  --color-hair-400: #A88F7F;
-  --color-hair-500: #886F60;
-  --color-hair-700: #544136;
-  --color-hair-800: #35271F;
-  --color-hair-900: #1C1410;         /* Marrom quase preto, máxima legibilidade */
 
-  /* Bordas e Divisores */
-  --color-border-subtle: #E8DFD7;
-  --color-border-strong: #CBB9AA;
+  /* Fundos */
+  --color-bg-primary: 250 247 242;   /* marfim — fundo principal */
+  --color-bg-secondary: 242 235 226; /* areia — seções alternadas */
+  --color-bg-card: 255 255 255;
+  --color-bg-elevated: 255 253 249;
 
-  /* WhatsApp Oficial */
-  --color-whatsapp: #25D366;
-  --color-whatsapp-hover: #1EBE5D;
-}
+  /* Champagne */
+  --color-champagne-50: 248 242 234;
+  --color-champagne-100: 239 228 214;
+  --color-champagne-200: 226 208 187;
+  --color-champagne-300: 210 185 153;
 
-.brand-paper {
-  background-color: var(--color-bg-secondary);
-  background-image:
-    radial-gradient(circle at 12% 18%, rgba(182, 141, 64, 0.10), transparent 28%),
-    radial-gradient(circle at 88% 82%, rgba(84, 65, 54, 0.08), transparent 30%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.42), transparent 45%);
+  /* Dourado — use gold-dark para texto pequeno (contraste AA) */
+  --color-gold-light: 226 201 143;
+  --color-gold: 169 130 58;
+  --color-gold-dark: 122 92 33;
+
+  /* Marrons de cabelo */
+  --color-hair-50: 247 243 239;
+  --color-hair-100: 235 227 219;
+  --color-hair-200: 217 203 190;
+  --color-hair-300: 191 170 153;
+  --color-hair-400: 160 136 118;
+  --color-hair-500: 126 102 85;
+  --color-hair-600: 103 82 63;
+  --color-hair-700: 78 61 49;
+  --color-hair-800: 46 33 25;
+  --color-hair-900: 23 17 13;
+
+  /* Seções escuras (tema de festas e rodapé) */
+  --color-espresso: 30 22 17;
+  --color-espresso-soft: 43 32 25;
+
+  /* Bordas */
+  --color-border-subtle: 230 220 208;
+  --color-border-strong: 205 187 167;
+
+  /* WhatsApp oficial */
+  --color-whatsapp: 37 211 102;
+  --color-whatsapp-hover: 30 190 93;
 }
 
 /* ==========================================================================
-   RESET & TIPOGRAFIA
+   BASE
    ========================================================================== */
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--color-bg-primary);
-  color: var(--color-hair-900);
+  background-color: rgb(var(--color-bg-primary));
+  color: rgb(var(--color-hair-900));
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -71,13 +70,18 @@ body {
   overflow-x: hidden;
 }
 
-/* Foco visível acessível WCAG */
+/* A fonte de títulos tem um único peso: não deixar o navegador engrossar artificialmente */
+.font-serif {
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid rgb(var(--color-gold));
   outline-offset: 3px;
 }
 
-/* Áreas de toque mobile de no mínimo 44x44px */
+/* Áreas de toque de no mínimo 44x44px */
 .touch-target {
   min-width: 44px;
   min-height: 44px;
@@ -86,7 +90,120 @@ body {
   justify-content: center;
 }
 
-/* Respeito a prefers-reduced-motion */
+/* ==========================================================================
+   COMPONENTES REUTILIZÁVEIS
+   Tipografia em três tamanhos principais: título (display), corpo e apoio.
+   ========================================================================== */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-16 sm:py-24;
+  }
+
+  .eyebrow {
+    @apply text-[13px] font-medium text-gold-dark;
+  }
+
+  .eyebrow-light {
+    @apply text-[13px] font-medium text-gold-light;
+  }
+
+  .display-xl {
+    @apply font-serif text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-[5.25rem];
+  }
+
+  .display-lg {
+    @apply font-serif text-[2.25rem] leading-[1.06] sm:text-5xl;
+  }
+
+  .display-md {
+    @apply font-serif text-[1.75rem] leading-tight sm:text-[2rem];
+  }
+
+  .lead {
+    @apply text-base leading-relaxed text-hair-600 sm:text-lg;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-[15px] font-medium transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-hair-900 text-white hover:bg-hair-800;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold-light text-hair-900 hover:bg-[#D9BC7A];
+  }
+
+  .btn-outline {
+    @apply btn border border-hair-900/20 text-hair-900 hover:border-hair-900;
+  }
+
+  .btn-outline-light {
+    @apply btn border border-white/30 text-white hover:border-white hover:bg-white/5;
+  }
+
+  .btn-whatsapp {
+    @apply btn bg-whatsapp text-white hover:bg-whatsapp-hover;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 text-[15px] font-medium text-hair-900 underline-offset-4 hover:underline;
+  }
+
+  .card {
+    @apply rounded-2xl border border-border-subtle bg-surface-card;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-border-strong/70 bg-white px-4 py-3 text-base text-hair-900 placeholder:text-hair-400 focus:border-hair-900 focus:outline-none;
+  }
+}
+
+/* ==========================================================================
+   TEMA DE FESTAS (varejo, dezembro)
+   Brilho dourado discreto sobre o fundo escuro. Desligue em src/data/seasonalCampaign.ts.
+   ========================================================================== */
+.festive-bg {
+  background-color: rgb(var(--color-espresso));
+  background-image:
+    radial-gradient(ellipse 80% 60% at 85% 10%, rgba(226, 201, 143, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 10% 100%, rgba(169, 130, 58, 0.14), transparent 60%);
+}
+
+.festive-sparkle {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(226, 201, 143, 0.55) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(226, 201, 143, 0.4) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 45% 85%, rgba(255, 255, 255, 0.35) 0 1px, transparent 1.5px);
+  background-size: 140px 140px, 190px 190px, 230px 230px;
+  animation: sparkle-drift 40s linear infinite;
+}
+
+@keyframes sparkle-drift {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 140px 280px, -190px 190px, 230px -230px; }
+}
+
+/* Espaço para a barra de ações fixa no celular */
+@media (max-width: 1023px) {
+  body.has-mobile-bar {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Trilhos com rolagem horizontal (ex.: categorias no celular) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -98,21 +215,14 @@ body {
   }
 }
 
-/* Scrollbar refinada */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  background: var(--color-bg-secondary);
+  background: rgb(var(--color-bg-secondary));
 }
-
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border-strong);
+  background: rgb(var(--color-border-strong));
   border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gold);
 }
