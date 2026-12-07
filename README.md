@@ -11,16 +11,17 @@ O site é uma vitrine. Ele **não faz pagamentos**, não coleta dados de cartão
 1. [Públicos e objetivos](#públicos-e-objetivos)
 2. [Páginas](#páginas)
 3. [Campanha de festas de fim de ano](#campanha-de-festas-de-fim-de-ano)
-4. [Design](#design)
-5. [Celular](#celular)
-6. [Estrutura de pastas](#estrutura-de-pastas)
-7. [Dados e regra de ouro](#dados-e-regra-de-ouro)
-8. [Como rodar](#como-rodar)
-9. [Validação](#validação)
-10. [Variáveis de ambiente](#variáveis-de-ambiente)
-11. [Convenção de commits](#convenção-de-commits)
-12. [Pendências com a cliente](#pendências-com-a-cliente)
-13. [Histórico de mudanças](#histórico-de-mudanças)
+4. [Guia "Qual cabelo é pra mim?"](#guia-qual-cabelo-é-pra-mim)
+5. [Design](#design)
+6. [Celular](#celular)
+7. [Estrutura de pastas](#estrutura-de-pastas)
+8. [Dados e regra de ouro](#dados-e-regra-de-ouro)
+9. [Como rodar](#como-rodar)
+10. [Validação](#validação)
+11. [Variáveis de ambiente](#variáveis-de-ambiente)
+12. [Convenção de commits](#convenção-de-commits)
+13. [Pendências com a cliente](#pendências-com-a-cliente)
+14. [Histórico de mudanças](#histórico-de-mudanças)
 
 ---
 
@@ -42,7 +43,7 @@ As mensagens de WhatsApp de cada público ficam em [`src/data/audiences.ts`](src
 | Rota | O que tem |
 |---|---|
 | `/` | Abertura com a proposta da marca, cartões "Para você" e "Para salões e profissionais", números confirmados, vitrine, como funciona, história da Val e estoque do Instagram |
-| `/varejo` | Abertura com tema de festas e contagem de dias, "Por que pedir agora", linhas de produto, vitrine, como comprar, Val, perguntas frequentes e chamada final |
+| `/varejo` | Abertura com tema de festas e contagem de dias, "Por que pedir agora", linhas de produto, guia "Qual cabelo é pra mim?" (`#guia`), vitrine, como comprar, Val, perguntas frequentes e chamada final |
 | `/atacado` | Abertura profissional, "O que muda para o seu salão", linhas disponíveis, como funciona, formulário de pedido de tabela, Val e perguntas frequentes |
 | `/catalogo` | Catálogo com busca, filtros sincronizados com a URL e ponte para o atacado |
 | `/produto/[slug]` | Fotos, opções obrigatórias (comprimento, tonalidade), aviso do que falta escolher, adicionar ao pedido e dúvida no WhatsApp |
@@ -59,6 +60,19 @@ Tudo é controlado em [`src/data/seasonalCampaign.ts`](src/data/seasonalCampaign
 - `events`: datas usadas na contagem (Natal e Réveillon).
 
 As páginas com tema são recalculadas a cada hora (`revalidate = 3600`), então a troca acontece sem precisar publicar de novo. A campanha não promete prazos de entrega nem descontos: prazos e valores são sempre combinados no WhatsApp.
+
+## Guia "Qual cabelo é pra mim?"
+
+Fica no varejo (`/varejo#guia`), com atalho na abertura da página e na pergunta frequente "Não sei qual cabelo escolher". Ajuda a cliente indecisa a chegar ao WhatsApp já com as informações que a Val precisa.
+
+- **Quatro perguntas**, uma por vez: cor do cabelo hoje, comprimento desejado, textura natural e método de aplicação. Barra de progresso, botão "Voltar" e opções grandes para o toque no celular.
+- **Sugestão de até duas linhas** do catálogo, nesta ordem de prioridade:
+  1. Método: fita adesiva → "Na fita adesiva"; queratina → "Na queratina".
+  2. Textura: ondulado ou cacheado → "Ondulados e cacheados".
+  3. Cor: loiro → "Loiros do Sul"; qualquer outra → "Naturais do Sul".
+- **Resultado:** cada linha leva ao catálogo filtrado, e o botão do WhatsApp envia as respostas e as linhas sugeridas em uma mensagem pronta (com abertura de festas durante a campanha).
+- **Sem promessas:** a sugestão é apresentada como ponto de partida; cor, comprimento e quantidade são confirmados pela Val. Nada é salvo no site.
+- **Onde mudar:** perguntas, opções e regras ficam em [`src/lib/hairFinder.ts`](src/lib/hairFinder.ts); a tela fica em [`src/components/varejo/HairFinder.tsx`](src/components/varejo/HairFinder.tsx). Ao mudar uma regra, ajuste os testes em `src/lib/__tests__/hairFinder.test.ts`.
 
 ## Design
 
@@ -94,7 +108,7 @@ src/
     common/               Header, Footer, MobileActionBar, botão do WhatsApp, ícones
     sections/             Seções compartilhadas (títulos, números, linhas, vitrine, passos, Val, perguntas)
     home/                 InstagramProof (e CustomerReviews, guardado para depoimentos reais)
-    varejo/               FestiveCountdown
+    varejo/               FestiveCountdown, HairFinder (guia "qual cabelo é pra mim")
     atacado/              WholesaleForm
     catalog/              ProductCard, FilterBar
     product/              ProductDetailView
@@ -107,6 +121,7 @@ src/
   lib/
     whatsapp.ts           Links e mensagens do WhatsApp
     wholesale.ts          Mensagem do pedido de tabela de atacado
+    hairFinder.ts         Perguntas, regras e mensagem do guia do varejo
     cartLogic.ts          Regras do pedido
     dataService.ts        Acesso aos dados
     analytics.ts          Eventos de Meta Pixel e Google
@@ -118,7 +133,7 @@ A [constituição do projeto](docs/constitution.md) proíbe inventar produtos, p
 
 - [`src/data/confirmedInfo.ts`](src/data/confirmedInfo.ts) guarda só o que a cliente confirmou.
 - [`src/data/placeholders.ts`](src/data/placeholders.ts) guarda o catálogo de exemplo. Os textos dos produtos descrevem apenas o tipo de cabelo, sem promessas técnicas que não foram confirmadas.
-- O formulário de atacado não salva nada: ele só monta o texto da mensagem e abre o WhatsApp.
+- O formulário de atacado e o guia do varejo não salvam nada: só montam o texto da mensagem e abrem o WhatsApp.
 
 ## Como rodar
 
@@ -134,7 +149,7 @@ O site abre em `http://localhost:3000`.
 ## Validação
 
 ```bash
-npm test           # testes (pedido, WhatsApp, atacado, campanha de festas, integridade do catálogo)
+npm test           # testes (pedido, WhatsApp, atacado, campanha de festas, guia do varejo, integridade do catálogo)
 npm run typecheck  # tipos do TypeScript
 npm run build      # build de produção
 npm audit          # dependências
@@ -166,9 +181,11 @@ Mensagens em português, no formato `tipo(escopo): descrição`, uma mudança l�
 | `test` | Testes |
 | `chore` | Configuração e manutenção |
 
-Escopos usados: `home`, `varejo`, `atacado`, `catalogo`, `produto`, `pedido`, `layout`, `dados`, `readme`.
+Escopos usados: `home`, `varejo`, `atacado`, `catalogo`, `produto`, `pedido`, `layout`, `dados`, `readme`, `repo`.
 
 Todo commit que muda o site também atualiza este README.
+
+Arquivos gerados (`.next/`, `node_modules/`, `.env.local`) ficam fora do controle de versão, conforme o `.gitignore`.
 
 ## Pendências com a cliente
 
@@ -179,6 +196,12 @@ Todo commit que muda o site também atualiza este README.
 - Confirmar o foco: atacado, varejo ou os dois. O site já atende os dois públicos separadamente.
 
 ## Histórico de mudanças
+
+### 2026-12-07 — Guia "Qual cabelo é pra mim?" e limpeza do repositório
+- Guia de quatro perguntas no varejo, com sugestão de linhas e mensagem pronta para o WhatsApp.
+- Atalho para o guia na abertura do varejo e na pergunta frequente sobre escolha do cabelo.
+- Testes das regras de sugestão e da mensagem do guia.
+- A pasta `.next` (arquivos gerados pelo build) saiu do controle de versão.
 
 ### 2026-12-07 — Redesign completo e divisão entre varejo e atacado
 - Novo sistema visual: tipografia, cores, botões e espaçamentos.
