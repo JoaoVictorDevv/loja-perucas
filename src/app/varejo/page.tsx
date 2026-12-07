@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/Icons";
 import FestiveCountdown from "@/components/varejo/FestiveCountdown";
+import HairFinder from "@/components/varejo/HairFinder";
 import {
   AboutVal,
   Faq,
@@ -43,7 +44,7 @@ const RETAIL_FAQ = [
   },
   {
     q: "Não sei qual cabelo escolher. E agora?",
-    a: "Chame a Val no WhatsApp: ela ajuda a escolher cor, comprimento e método para o seu cabelo.",
+    a: "Faça o guia \"Qual cabelo é pra mim?\" nesta página ou chame a Val no WhatsApp: ela ajuda a escolher cor, comprimento e método para o seu cabelo.",
   },
 ];
 
@@ -101,6 +102,9 @@ export default async function RetailPage() {
                 Ver os cabelos
               </Link>
             </div>
+            <a href="#guia" className="mt-6 inline-flex min-h-[44px] items-center gap-1.5 text-[15px] text-champagne-100/85 underline-offset-4 hover:text-white hover:underline">
+              Não sabe qual escolher? Faça o guia em 1 minuto <ArrowRight className="h-4 w-4" />
+            </a>
           </div>
         </div>
       </section>
@@ -150,10 +154,24 @@ export default async function RetailPage() {
         </div>
       </section>
 
-      {/* 4. Vitrine */}
+      {/* 4. Guia "qual cabelo é pra mim" */}
+      <section id="guia" className="section scroll-mt-24">
+        <div className="container-page grid gap-2 lg:grid-cols-[1fr_1.4fr] lg:items-start lg:gap-16">
+          <div className="lg:sticky lg:top-32">
+            <SectionHeading
+              eyebrow="Guia rápido"
+              title="Qual cabelo é pra mim?"
+              description="Responda quatro perguntas e veja as linhas que combinam com você. As respostas seguem prontas para a Val no WhatsApp."
+            />
+          </div>
+          <HairFinder festive={festive} />
+        </div>
+      </section>
+
+      {/* 5. Vitrine */}
       <ProductShowcase products={products} eyebrow="Em destaque" title="Os cabelos para escolher hoje" />
 
-      {/* 5. Como funciona */}
+      {/* 6. Como funciona */}
       <HowItWorks
         eyebrow="Como comprar"
         title="Três passos até o seu cabelo novo"
@@ -173,13 +191,13 @@ export default async function RetailPage() {
         ]}
       />
 
-      {/* 6. Quem atende */}
+      {/* 7. Quem atende */}
       <AboutVal />
 
-      {/* 7. Dúvidas */}
+      {/* 8. Dúvidas */}
       <Faq items={RETAIL_FAQ} />
 
-      {/* 8. Chamada final */}
+      {/* 9. Chamada final */}
       <section className={`${festive ? "festive-bg" : "bg-espresso"} relative overflow-hidden text-white`}>
         {festive && <div className="festive-sparkle absolute inset-0" aria-hidden="true" />}
         <div className="container-page section relative text-center">
