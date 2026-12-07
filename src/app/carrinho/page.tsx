@@ -63,7 +63,7 @@ export default function CarrinhoPage() {
 
           <Link
             href="/catalogo"
-            className="touch-target inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-hair-800 hover:text-gold transition-colors"
+            className="touch-target inline-flex items-center gap-2 text-sm font-medium text-hair-800 hover:text-gold-dark transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Continuar Escolhendo Cabelos</span>
@@ -72,7 +72,7 @@ export default function CarrinhoPage() {
 
         {/* Alerta de Produtos Indisponíveis */}
         {hasUnavailableItems && (
-          <div className="rounded-md bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 flex items-start gap-3">
+          <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 flex items-start gap-3">
             <AlertCircle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
             <div>
               <p className="font-semibold">Aviso sobre o seu carrinho:</p>
@@ -84,12 +84,12 @@ export default function CarrinhoPage() {
         )}
 
         {items.length === 0 ? (
-          <div className="text-center py-20 rounded-lg border border-dashed border-border-strong bg-surface-card p-10 max-w-xl mx-auto space-y-4">
-            <div className="inline-flex rounded-full bg-surface-secondary p-5 text-gold mb-2">
+          <div className="text-center py-20 rounded-2xl border border-dashed border-border-strong bg-surface-card p-10 max-w-xl mx-auto space-y-4">
+            <div className="inline-flex rounded-full bg-surface-secondary p-5 text-gold-dark mb-2">
               <ShoppingBag className="h-10 w-10" />
             </div>
             <h2 className="font-serif text-2xl text-hair-900 font-medium">
-              Seu carrinho está vazio
+              Seu pedido está vazio
             </h2>
             <p className="text-sm text-hair-500 font-light max-w-sm mx-auto">
               Navegue pelo nosso catálogo exclusivo de cabelos humanos do Sul e adicione os fios desejados para orçar.
@@ -97,7 +97,7 @@ export default function CarrinhoPage() {
             <div className="pt-2">
               <Link
                 href="/catalogo"
-                className="touch-target inline-flex items-center justify-center rounded-sm bg-hair-900 px-8 py-3 text-xs font-semibold uppercase tracking-wider text-surface-primary hover:bg-gold transition-colors shadow-sm"
+                className="touch-target inline-flex items-center justify-center rounded-full bg-hair-900 px-8 py-3 text-sm font-medium text-surface-primary hover:bg-hair-800 transition-colors shadow-sm"
               >
                 Explorar Catálogo
               </Link>
@@ -106,11 +106,11 @@ export default function CarrinhoPage() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Tabela / Lista de Itens (Coluna Esquerda) */}
-            <div className="lg:col-span-8 rounded-lg border border-border-subtle bg-surface-card p-6 shadow-sm divide-y divide-border-subtle">
+            <div className="lg:col-span-8 rounded-2xl border border-border-subtle bg-surface-card p-6 shadow-sm divide-y divide-border-subtle">
               {items.map((item) => (
                 <div key={item.id} className="py-6 first:pt-0 last:pb-0 flex flex-col sm:flex-row gap-6 items-start">
                   {/* Foto do Produto */}
-                  <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-md border border-border-subtle bg-surface-secondary">
+                  <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border border-border-subtle bg-surface-secondary">
                     {item.primaryImage ? (
                       <Image
                         src={item.primaryImage}
@@ -132,7 +132,7 @@ export default function CarrinhoPage() {
                       <h2 className="font-serif text-lg font-medium text-hair-900">
                         <Link
                           href={`/produto/${item.productSlug}`}
-                          className="hover:text-gold transition-colors"
+                          className="hover:text-gold-dark transition-colors"
                         >
                           {item.productName}
                         </Link>
@@ -167,7 +167,7 @@ export default function CarrinhoPage() {
                           R$ {item.unitPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })} un.
                         </span>
                       ) : (
-                        <span className="text-xs font-semibold uppercase tracking-wider text-gold">
+                        <span className="text-sm font-medium text-gold-dark">
                           Orçamento sob consulta
                         </span>
                       )}
@@ -175,7 +175,7 @@ export default function CarrinhoPage() {
 
                     {/* Controles de Quantidade */}
                     <div className="pt-2 flex items-center gap-4">
-                      <div className="inline-flex items-center rounded-sm border border-border-strong bg-surface-primary">
+                      <div className="inline-flex items-center rounded-full border border-border-strong bg-surface-primary">
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))}
@@ -185,7 +185,7 @@ export default function CarrinhoPage() {
                         >
                           <Minus className="h-3 w-3" />
                         </button>
-                        <span className="px-3 text-xs font-semibold text-hair-900 min-w-[28px] text-center">
+                        <span className="px-3 text-sm font-medium text-hair-900 min-w-[28px] text-center">
                           {item.quantity}
                         </span>
                         <button
@@ -220,7 +220,7 @@ export default function CarrinhoPage() {
             </div>
 
             {/* Resumo do Pedido e Finalização (Coluna Direita) */}
-            <div className="lg:col-span-4 rounded-lg border border-border-subtle bg-surface-card p-6 shadow-sm space-y-6">
+            <div className="lg:col-span-4 rounded-2xl border border-border-subtle bg-surface-card p-6 shadow-sm space-y-6">
               <h2 className="font-serif text-xl font-medium text-hair-900 border-b border-border-subtle pb-4">
                 Resumo do Orçamento
               </h2>
@@ -244,13 +244,13 @@ export default function CarrinhoPage() {
               {/* Informações transparentes */}
               <div className="rounded bg-surface-secondary p-4 text-xs text-hair-600 space-y-2 border border-border-subtle">
                 <div className="flex items-start gap-2">
-                  <Truck className="h-4 w-4 text-gold shrink-0 mt-0.5" />
+                  <Truck className="h-4 w-4 text-gold-dark shrink-0 mt-0.5" />
                   <p>
                     O frete e o prazo de envio para a sua localidade serão cotados diretamente na conversa.
                   </p>
                 </div>
                 <div className="flex items-start gap-2">
-                  <ShieldCheck className="h-4 w-4 text-gold shrink-0 mt-0.5" />
+                  <ShieldCheck className="h-4 w-4 text-gold-dark shrink-0 mt-0.5" />
                   <p>
                     Não cobramos nada no site. O pedido é enviado para nossa consultora formalizar os valores e tirar dúvidas.
                   </p>
@@ -289,7 +289,7 @@ export default function CarrinhoPage() {
                     page: "carrinho_page",
                   });
                 }}
-                className="touch-target w-full flex items-center justify-center gap-2 rounded-sm bg-whatsapp px-6 py-4 text-sm font-semibold uppercase tracking-wider text-white shadow-md hover:bg-whatsapp-hover transition-colors"
+                className="touch-target w-full flex items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-4 text-sm font-semibold text-white shadow-md hover:bg-whatsapp-hover transition-colors"
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 <span>Finalizar pelo WhatsApp</span>

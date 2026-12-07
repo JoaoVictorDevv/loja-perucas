@@ -53,92 +53,53 @@ export default async function CatalogoPage({
   );
 
   return (
-    <div className="bg-surface-primary min-h-screen py-10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
-        {/* Cabeçalho da Página */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-border-strong/50 bg-surface-secondary px-4 py-1 text-xs font-semibold uppercase tracking-widest text-hair-800">
-            <Sparkles className="h-3.5 w-3.5 text-gold" />
-            <span>Origem Única • Cabelos Humanos do Sul</span>
-          </div>
-
-          <h1 className="font-serif text-3xl sm:text-5xl text-hair-900 font-medium tracking-tight">
-            Catálogo de Cabelos do Sul
-          </h1>
-
-          <p className="text-sm sm:text-base text-hair-600 font-light leading-relaxed">
-            Todos os fios do catálogo são cabelos humanos do Sul. Escolha textura, tonalidade, comprimento e método para solicitar seu orçamento pelo WhatsApp.
+    <div className="pb-20 pt-10 sm:pt-16">
+      <div className="container-page">
+        {/* Cabeçalho da página */}
+        <div className="max-w-3xl">
+          <p className="eyebrow">Catálogo · todos os fios são humanos do Sul</p>
+          <h1 className="display-xl mt-3 text-hair-900">Catálogo</h1>
+          <p className="lead mt-5">
+            Escolha textura, cor, comprimento e método. Monte seu pedido e receba o orçamento pelo WhatsApp.
           </p>
         </div>
 
-        {/* Barra de Filtros Interativa (Sincronizada com URL) */}
-        <FilterBar
-          categories={categories}
-          metadata={metadata}
-          totalResults={products.length}
-        />
+        {/* Filtros sincronizados com a URL */}
+        <div className="mt-10">
+          <FilterBar categories={categories} metadata={metadata} totalResults={products.length} />
+        </div>
 
-        {/* Grid de Resultados */}
+        {/* Resultados */}
         {products.length === 0 ? (
-          <div className="text-center py-20 rounded-lg border border-dashed border-border-strong bg-surface-card p-8 max-w-xl mx-auto space-y-4">
-            <div className="inline-flex rounded-full bg-champagne-100 p-4 text-gold mb-1">
-              <AlertCircle className="h-8 w-8" />
-            </div>
-            <h2 className="font-serif text-2xl text-hair-900">
-              Nenhum cabelo encontrado com estes filtros
-            </h2>
-            <p className="text-sm text-hair-600 font-light leading-relaxed">
-              Tente alterar a combinação de comprimento, cor ou categoria. Se procura um lote específico ou sob encomenda, fale conosco diretamente.
+          <div className="card mx-auto mt-10 max-w-xl p-8 text-center">
+            <AlertCircle className="mx-auto h-8 w-8 text-gold" />
+            <h2 className="display-md mt-4 text-hair-900">Nenhum cabelo com esses filtros</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-hair-600">
+              Tente outra combinação de comprimento, cor ou linha. Se procura um lote específico, fale com a Val.
             </p>
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link
-                href="/catalogo"
-                className="touch-target inline-flex items-center justify-center rounded-sm bg-hair-900 px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-surface-primary hover:bg-gold transition-colors"
-              >
-                Limpar Todos os Filtros
-              </Link>
-              <a
-                href={waConsultLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="touch-target inline-flex items-center justify-center gap-2 rounded-sm border border-whatsapp px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-hair-900 hover:bg-whatsapp hover:text-white transition-colors"
-              >
-                <WhatsAppIcon className="h-4 w-4 text-whatsapp" />
-                <span>Consultar no WhatsApp</span>
+            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+              <Link href="/catalogo" className="btn-primary">Limpar filtros</Link>
+              <a href={waConsultLink} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                <WhatsAppIcon className="h-5 w-5 text-whatsapp" />
+                Consultar no WhatsApp
               </a>
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3 xl:grid-cols-4">
             {products.map((product, idx) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                priorityImage={idx < 4}
-              />
+              <ProductCard key={product.id} product={product} priorityImage={idx < 4} />
             ))}
           </div>
         )}
 
-        {/* Banner de Rodapé do Catálogo */}
-        <div className="rounded-lg border border-border-subtle bg-surface-secondary p-8 text-center space-y-3">
-          <h2 className="font-serif text-xl sm:text-2xl text-hair-900 font-medium">
-            Procura uma especificação personalizada ou compras em grande volume?
-          </h2>
-          <p className="text-sm text-hair-600 font-light max-w-xl mx-auto">
-            Atendemos salões e profissionais com condições diferenciadas no atacado. Fale com a VLR pelo WhatsApp.
-          </p>
-          <div className="pt-2">
-            <a
-              href={waConsultLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="touch-target inline-flex items-center gap-2 rounded-sm bg-whatsapp px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-sm hover:bg-whatsapp-hover transition-colors"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              <span>Falar com Atendimento de Atacado</span>
-            </a>
+        {/* Ponte para o atacado */}
+        <div className="mt-20 flex flex-col gap-6 rounded-3xl bg-espresso p-8 text-white sm:p-12 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-xl">
+            <p className="eyebrow-light">Para salões e profissionais</p>
+            <h2 className="display-md mt-2">Compra para o seu salão? Peça a tabela de atacado.</h2>
           </div>
+          <Link href="/atacado" className="btn-gold shrink-0">Ver condições de atacado</Link>
         </div>
       </div>
     </div>

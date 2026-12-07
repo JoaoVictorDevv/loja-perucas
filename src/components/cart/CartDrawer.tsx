@@ -69,7 +69,7 @@ export default function CartDrawer() {
       className="fixed inset-0 z-50 flex justify-end"
       role="dialog"
       aria-modal="true"
-      aria-label="Carrinho de pedidos VLR Cabelos"
+      aria-label="Seu pedido na VLR Cabelos"
     >
       {/* Backdrop */}
       <div
@@ -86,10 +86,10 @@ export default function CartDrawer() {
         {/* Header do Drawer */}
         <div className="flex items-center justify-between border-b border-border-subtle px-6 py-5 bg-surface-primary">
           <div className="flex items-center gap-3">
-            <h2 className="font-serif text-2xl text-hair-900 font-medium tracking-wide">
+            <h2 className="font-serif text-2xl text-hair-900 font-medium">
               Meu Pedido
             </h2>
-            <span className="rounded-full bg-champagne-200 px-2.5 py-0.5 text-xs font-semibold text-hair-800">
+            <span className="rounded-full bg-champagne-200 px-2.5 py-0.5 text-sm font-medium text-hair-800">
               {totalCount} {totalCount === 1 ? "item" : "itens"}
             </span>
           </div>
@@ -97,7 +97,7 @@ export default function CartDrawer() {
             ref={closeButtonRef}
             onClick={closeDrawer}
             className="touch-target rounded-full p-2 text-hair-700 hover:bg-champagne-100 hover:text-hair-900 transition-colors"
-            aria-label="Fechar carrinho"
+            aria-label="Fechar pedido"
           >
             <X className="h-5 w-5" />
           </button>
@@ -108,7 +108,7 @@ export default function CartDrawer() {
           <div className="bg-amber-50 border-b border-amber-200 px-6 py-3 text-xs text-amber-800 flex items-start gap-2">
             <AlertCircle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
             <p>
-              Alguns itens no seu carrinho sofreram alterações ou foram desativados. Verifique antes de enviar o orçamento.
+              Alguns itens do seu pedido sofreram alterações ou foram desativados. Verifique antes de enviar o orçamento.
             </p>
           </div>
         )}
@@ -117,17 +117,17 @@ export default function CartDrawer() {
         <div className="flex-1 overflow-y-auto px-6 py-4 divide-y divide-border-subtle">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center py-12">
-              <div className="rounded-full bg-surface-secondary p-5 mb-4 text-gold">
+              <div className="rounded-full bg-surface-secondary p-5 mb-4 text-gold-dark">
                 <MessageCircle className="h-8 w-8" />
               </div>
-              <p className="font-serif text-xl text-hair-900 mb-2">Seu carrinho está vazio</p>
+              <p className="font-serif text-xl text-hair-900 mb-2">Seu pedido está vazio</p>
               <p className="text-sm text-hair-500 max-w-xs mb-6">
                 Explore nosso catálogo de cabelos humanos do Sul e adicione os produtos desejados.
               </p>
               <Link
                 href="/catalogo"
                 onClick={closeDrawer}
-                className="touch-target inline-flex items-center justify-center rounded-sm bg-hair-900 px-6 py-3 text-sm font-medium text-surface-primary hover:bg-gold transition-colors"
+                className="touch-target inline-flex items-center justify-center rounded-full bg-hair-900 px-6 py-3 text-sm font-medium text-surface-primary hover:bg-hair-800 transition-colors"
               >
                 Ver Catálogo de Cabelos
               </Link>
@@ -136,7 +136,7 @@ export default function CartDrawer() {
             items.map((item) => (
               <div key={item.id} className="py-4 flex gap-4 items-start">
                 {/* Imagem do Item */}
-                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md bg-surface-secondary border border-border-subtle">
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-surface-secondary border border-border-subtle">
                   {item.primaryImage ? (
                     <Image
                       src={item.primaryImage}
@@ -162,7 +162,7 @@ export default function CartDrawer() {
                       onClick={() => removeItem(item.id)}
                       className="touch-target -mr-2 -mt-2 p-1.5 text-hair-400 hover:text-red-600 transition-colors"
                       title="Remover item"
-                      aria-label={`Remover ${item.productName} do carrinho`}
+                      aria-label={`Remover ${item.productName} do pedido`}
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -186,7 +186,7 @@ export default function CartDrawer() {
                         R$ {item.unitPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
                       </span>
                     ) : (
-                      <span className="text-gold font-medium">Orçamento sob consulta</span>
+                      <span className="text-gold-dark font-medium">Orçamento sob consulta</span>
                     )}
                   </div>
 
@@ -201,7 +201,7 @@ export default function CartDrawer() {
                       >
                         <Minus className="h-3 w-3" />
                       </button>
-                      <span className="px-3 text-xs font-semibold text-hair-900 min-w-[24px] text-center">
+                      <span className="px-3 text-sm font-medium text-hair-900 min-w-[24px] text-center">
                         {item.quantity}
                       </span>
                       <button
@@ -273,19 +273,19 @@ export default function CartDrawer() {
                   items_count: items.length,
                 });
               }}
-              className="touch-target w-full flex items-center justify-center gap-2 rounded-sm bg-whatsapp px-6 py-3.5 text-base font-semibold text-white shadow-md hover:bg-whatsapp-hover transition-colors"
+              className="touch-target w-full flex items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-base font-semibold text-white shadow-md hover:bg-whatsapp-hover transition-colors"
             >
               <WhatsAppIcon className="h-5 w-5" />
               Finalizar pelo WhatsApp
             </a>
 
-            {/* Limpar carrinho */}
+            {/* Limpar pedido */}
             <div className="flex justify-between items-center pt-2">
               <button
                 onClick={() => clearCart()}
                 className="text-xs text-hair-400 hover:text-red-600 underline transition-colors"
               >
-                Limpar carrinho
+                Limpar pedido
               </button>
               <button
                 onClick={closeDrawer}

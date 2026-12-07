@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Plus, ArrowRight, Check } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Product } from "@/types/product";
 import { useCart } from "@/context/CartContext";
 import { trackConversionEvent } from "@/lib/analytics";
@@ -13,19 +13,20 @@ interface ProductCardProps {
   priorityImage?: boolean;
 }
 
+/**
+ * Cartão de produto: foto grande, nome, comprimento e "sob consulta".
+ * Funciona em duas colunas no celular. Produtos com opções obrigatórias levam
+ * à página do produto; os demais podem ser adicionados direto ao pedido.
+ */
 export default function ProductCard({ product, priorityImage = false }: ProductCardProps) {
   const { addItem } = useCart();
 
   const hasRequiredVariations = product.variations.some((v) => v.isRequired);
   const primaryImg = product.images.find((img) => img.isPrimary) || product.images[0];
+  const href = `/produto/${product.slug}`;
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (hasRequiredVariations) {
-      window.location.href = `/produto/${product.slug}`;
-      return;
-    }
-
     addItem({
       productId: product.id,
       productSlug: product.slug,
@@ -35,7 +36,6 @@ export default function ProductCard({ product, priorityImage = false }: ProductC
       quantity: 1,
       unitPrice: product.price,
     });
-
     trackConversionEvent("AddToCart", {
       product_id: product.id,
       product_name: product.name,
@@ -51,94 +51,51 @@ export default function ProductCard({ product, priorityImage = false }: ProductC
   };
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-md border border-border-subtle bg-surface-card shadow-card hover:shadow-card-hover transition-all duration-300">
-      {/* Imagem do Produto */}
+    <article className="group relative flex flex-col">
       <Link
-        href={`/produto/${product.slug}`}
+        href={href}
         onClick={handleDetailsClick}
-        className="relative aspect-[4/5] w-full overflow-hidden bg-surface-secondary"
-        aria-label={`Ver detalhes de ${product.name}`}
+        className="relative block aspect-[4/5] w-full overflow-hidden rounded-2xl bg-champagne-100"
+        aria-label={`Ver ${product.name}`}
       >
         {primaryImg ? (
           <Image
             src={primaryImg.url}
             alt={primaryImg.alt || product.name}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            sizes="(max-width: 1024px) 50vw, 25vw"
             priority={priorityImage}
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-hair-400 text-sm">
-            Sem foto
-          </div>
+          <div className="flex h-full w-full items-center justify-center text-sm text-hair-400">Sem foto</div>
         )}
-
       </Link>
 
-      {/* Conteúdo do Card */}
-      <div className="flex flex-1 flex-col p-5">
-        <div className="mb-1 flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-hair-500">
-          <span>{product.attributes.tipoCabelo || "Cabelo Humano do Sul"}</span>
-          {product.attributes.comprimento && (
-            <>
-              <span>•</span>
-              <span>{product.attributes.comprimento}</span>
-            </>
-          )}
-        </div>
+      {!hasRequiredVariations && (
+        <button
+          onClick={handleQuickAdd}
+          className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-hair-900 shadow-card backdrop-blur-sm transition-colors hover:bg-hair-900 hover:text-white"
+          aria-label={`Adicionar ${product.name} ao pedido`}
+        >
+          <Plus className="h-5 w-5" />
+        </button>
+      )}
 
-        <h3 className="font-serif text-lg font-medium text-hair-900 group-hover:text-gold transition-colors line-clamp-2 min-h-[3.25rem]">
-          <Link href={`/produto/${product.slug}`} onClick={handleDetailsClick}>
+      <div className="mt-4 flex flex-1 flex-col">
+        {product.attributes.comprimento && (
+          <p className="text-[13px] text-hair-500">{product.attributes.comprimento}</p>
+        )}
+        <h3 className="mt-1 text-[15px] font-medium leading-snug text-hair-900 sm:text-base">
+          <Link href={href} onClick={handleDetailsClick} className="hover:underline hover:underline-offset-4">
             {product.name}
           </Link>
         </h3>
-
-        <div className="mt-2 mb-4">
-          {typeof product.price === "number" ? (
-            <span className="text-base font-semibold text-hair-900">
-              R$ {product.price.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
-            </span>
-          ) : (
-            <span className="inline-block text-xs font-semibold uppercase tracking-wider text-gold bg-champagne-50 border border-gold-light/40 px-2.5 py-1 rounded">
-              Valor sob consulta
-            </span>
-          )}
-        </div>
-
-        {product.features && product.features.length > 0 && (
-          <ul className="mb-5 space-y-1.5 text-xs text-hair-600">
-            {product.features.slice(0, 2).map((feat, idx) => (
-              <li key={idx} className="flex items-center gap-1.5">
-                <Check className="h-3 w-3 text-gold shrink-0" />
-                <span className="line-clamp-1">{feat}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {/* Ações */}
-        <div className="mt-auto border-t border-border-subtle pt-3">
-          {hasRequiredVariations ? (
-            <Link
-              href={`/produto/${product.slug}`}
-              onClick={handleDetailsClick}
-              className="touch-target flex w-full items-center justify-center gap-2 rounded-sm bg-hair-900 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-surface-primary transition-colors hover:bg-gold"
-            >
-              <span>Ver opções</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          ) : (
-            <button
-              onClick={handleQuickAdd}
-              className="touch-target flex w-full items-center justify-center gap-1.5 rounded-sm bg-hair-900 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-surface-primary hover:bg-gold transition-colors"
-              aria-label={`Adicionar ${product.name} ao carrinho`}
-            >
-              <Plus className="h-3.5 w-3.5" />
-              <span>Adicionar</span>
-            </button>
-          )}
-        </div>
+        <p className="mt-1.5 text-sm text-hair-600">
+          {typeof product.price === "number"
+            ? `R$ ${product.price.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`
+            : "Valor sob consulta"}
+        </p>
       </div>
     </article>
   );

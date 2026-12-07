@@ -55,6 +55,9 @@ export default function ProductDetailView({
   const isAllRequiredSelected = requiredVariations.every(
     (v) => selectedVariations[v.name] && selectedVariations[v.name].trim() !== ""
   );
+  const missingRequired = requiredVariations
+    .filter((v) => !selectedVariations[v.name] || selectedVariations[v.name].trim() === "")
+    .map((v) => v.name.toLowerCase());
 
   const handleSelectVariation = (variationName: string, value: string) => {
     setSelectedVariations((prev) => ({
@@ -96,7 +99,7 @@ export default function ProductDetailView({
       <nav aria-label="Navegação estrutural" className="text-xs text-hair-500">
         <ol className="flex items-center space-x-2">
           <li>
-            <Link href="/" className="hover:text-gold transition-colors">
+            <Link href="/" className="hover:text-gold-dark transition-colors">
               Início
             </Link>
           </li>
@@ -104,7 +107,7 @@ export default function ProductDetailView({
             <ChevronRight className="h-3 w-3 text-hair-400" />
           </li>
           <li>
-            <Link href="/catalogo" className="hover:text-gold transition-colors">
+            <Link href="/catalogo" className="hover:text-gold-dark transition-colors">
               Catálogo
             </Link>
           </li>
@@ -123,7 +126,7 @@ export default function ProductDetailView({
         <div className="lg:col-span-7 space-y-4">
           {/* Imagem Principal com Zoom */}
           <div
-            className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border border-border-subtle bg-surface-secondary shadow-card cursor-zoom-in"
+            className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border-subtle bg-surface-secondary shadow-card cursor-zoom-in"
             onClick={() => setIsZoomed(!isZoomed)}
             role="button"
             tabIndex={0}
@@ -151,13 +154,6 @@ export default function ProductDetailView({
               <ZoomIn className="h-4 w-4" />
             </div>
 
-            {product.isFeatured && (
-              <div className="absolute top-4 left-4">
-                <span className="rounded-sm bg-hair-900/90 backdrop-blur-xs px-3 py-1 text-xs font-semibold uppercase tracking-wider text-surface-primary">
-                  Destaque Especial
-                </span>
-              </div>
-            )}
           </div>
 
           {/* Miniaturas (Thumbnails) */}
@@ -170,7 +166,7 @@ export default function ProductDetailView({
                     setSelectedImageIndex(idx);
                     setIsZoomed(false);
                   }}
-                  className={`touch-target relative aspect-square h-20 w-20 shrink-0 overflow-hidden rounded-md border-2 transition-all ${
+                  className={`touch-target relative aspect-square h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 transition-all ${
                     selectedImageIndex === idx
                       ? "border-gold shadow-sm"
                       : "border-border-subtle opacity-70 hover:opacity-100"
@@ -194,7 +190,7 @@ export default function ProductDetailView({
         <div className="lg:col-span-5 flex flex-col space-y-6">
           {/* Categoria e Tagline */}
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold">
+            <div className="flex items-center gap-2 text-sm font-medium text-gold-dark">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Cabelo Humano do Sul</span>
             </div>
@@ -213,7 +209,7 @@ export default function ProductDetailView({
                   <span className="text-xs text-hair-500">unidade</span>
                 </div>
               ) : (
-                <div className="inline-block rounded-md border border-gold-light/40 bg-champagne-50 px-3.5 py-1.5 text-sm font-semibold uppercase tracking-wider text-gold">
+                <div className="inline-block rounded-2xl border border-gold-light/40 bg-champagne-50 px-3.5 py-1.5 text-sm font-semibold text-gold-dark">
                   Valor sob consulta via WhatsApp
                 </div>
               )}
@@ -232,7 +228,7 @@ export default function ProductDetailView({
                 return (
                   <div key={variation.id} className="space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold uppercase tracking-wider text-hair-800">
+                      <span className="font-semibold text-hair-800">
                         {variation.name}
                         {variation.isRequired && (
                           <span className="text-amber-700 ml-1" title="Obrigatório">
@@ -258,7 +254,7 @@ export default function ProductDetailView({
                             onClick={() =>
                               handleSelectVariation(variation.name, option.value)
                             }
-                            className={`touch-target rounded-sm px-4 py-2 text-xs font-semibold transition-all ${
+                            className={`touch-target rounded-full px-4 py-2 text-sm font-medium transition-all ${
                               isChosen
                                 ? "bg-hair-900 text-surface-primary shadow-sm border border-hair-900"
                                 : "bg-surface-secondary text-hair-800 border border-border-subtle hover:border-gold hover:bg-champagne-100"
@@ -286,7 +282,7 @@ export default function ProductDetailView({
           <div className="space-y-3 pt-2">
             <div className="flex items-center gap-4">
               {/* Contador de Quantidade */}
-              <div className="flex items-center rounded-sm border border-border-strong bg-surface-primary">
+              <div className="flex items-center rounded-full border border-border-strong bg-surface-primary">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -314,33 +310,39 @@ export default function ProductDetailView({
                 type="button"
                 onClick={handleAddToCart}
                 disabled={!isAllRequiredSelected}
-                className="touch-target flex-1 flex items-center justify-center gap-2 rounded-sm bg-hair-900 px-6 py-4 text-sm font-semibold uppercase tracking-wider text-surface-primary hover:bg-gold disabled:opacity-40 disabled:cursor-not-allowed shadow-md transition-all"
+                className="touch-target flex-1 flex items-center justify-center gap-2 rounded-full bg-hair-900 px-6 py-4 text-sm font-semibold text-surface-primary hover:bg-hair-800 disabled:opacity-40 disabled:cursor-not-allowed shadow-md transition-all"
               >
                 <ShoppingBag className="h-4 w-4" />
-                <span>Adicionar ao Pedido</span>
+                <span>Adicionar ao pedido</span>
               </button>
             </div>
+
+            {missingRequired.length > 0 && (
+              <p className="text-sm text-hair-600" role="status">
+                Escolha {missingRequired.join(" e ")} para adicionar ao pedido.
+              </p>
+            )}
 
             {/* Botão Secundário: Dúvida Rápida sobre o Produto */}
             <a
               href={productWaLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="touch-target w-full flex items-center justify-center gap-2 rounded-sm border border-border-strong bg-transparent px-4 py-3 text-xs font-semibold uppercase tracking-wider text-hair-800 hover:border-whatsapp hover:text-whatsapp transition-colors"
+              className="touch-target w-full flex items-center justify-center gap-2 rounded-full border border-border-strong bg-transparent px-4 py-3 text-sm font-medium text-hair-800 hover:border-whatsapp hover:text-whatsapp transition-colors"
             >
               <WhatsAppIcon className="h-4 w-4 text-whatsapp" />
-              <span>Tirar Dúvida no WhatsApp</span>
+              <span>Tirar dúvida no WhatsApp</span>
             </a>
           </div>
 
           {/* Garantias Oficiais Confirmadas */}
           <div className="pt-4 border-t border-border-subtle grid grid-cols-2 gap-3 text-xs text-hair-600">
             <div className="flex items-center gap-2">
-              <Truck className="h-4 w-4 text-gold shrink-0" />
+              <Truck className="h-4 w-4 text-gold-dark shrink-0" />
               <span>Envio para todo o Brasil</span>
             </div>
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-gold shrink-0" />
+              <ShieldCheck className="h-4 w-4 text-gold-dark shrink-0" />
               <span>Cabelo Humano do Sul</span>
             </div>
           </div>
@@ -358,7 +360,7 @@ export default function ProductDetailView({
             <ul className="space-y-2.5 text-sm text-hair-700">
               {product.features.map((feat, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <Check className="h-4 w-4 text-gold shrink-0 mt-0.5" />
+                  <Check className="h-4 w-4 text-gold-dark shrink-0 mt-0.5" />
                   <span>{feat}</span>
                 </li>
               ))}
@@ -370,7 +372,7 @@ export default function ProductDetailView({
             <h2 className="font-serif text-2xl text-hair-900 font-medium">
               Especificações Técnicas
             </h2>
-            <div className="rounded-md border border-border-subtle bg-surface-card overflow-hidden">
+            <div className="rounded-2xl border border-border-subtle bg-surface-card overflow-hidden">
               <dl className="divide-y divide-border-subtle text-xs">
                 {product.attributes.tipoCabelo && (
                   <div className="flex justify-between px-4 py-3">
@@ -419,7 +421,7 @@ export default function ProductDetailView({
             </h2>
             <Link
               href="/catalogo"
-              className="text-xs font-semibold uppercase tracking-wider text-hair-800 hover:text-gold transition-colors"
+              className="text-sm font-medium text-hair-800 hover:text-gold-dark transition-colors"
             >
               Ver todo o catálogo
             </Link>
@@ -429,7 +431,7 @@ export default function ProductDetailView({
             {relatedProducts.map((rel) => (
               <div
                 key={rel.id}
-                className="rounded-md border border-border-subtle bg-surface-card p-4 flex gap-4 items-center shadow-sm hover:shadow-md transition-shadow"
+                className="rounded-2xl border border-border-subtle bg-surface-card p-4 flex gap-4 items-center shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded bg-surface-secondary">
                   {rel.images[0] && (
@@ -446,14 +448,14 @@ export default function ProductDetailView({
                   <h3 className="font-serif text-sm font-semibold text-hair-900 truncate">
                     {rel.name}
                   </h3>
-                  <p className="text-xs text-gold font-medium">
+                  <p className="text-xs text-gold-dark font-medium">
                     {typeof rel.price === "number"
                       ? `R$ ${rel.price.toFixed(2)}`
                       : "Sob consulta"}
                   </p>
                   <Link
                     href={`/produto/${rel.slug}`}
-                    className="inline-block text-xs font-semibold text-hair-800 hover:text-gold underline"
+                    className="inline-block text-sm font-medium text-hair-800 hover:text-gold-dark underline"
                   >
                     Ver detalhes
                   </Link>

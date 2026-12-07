@@ -83,7 +83,7 @@ export default function FilterBar({
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Buscar por nome, fio ou método..."
-            className="w-full rounded-sm border border-border-subtle bg-surface-card pl-10 pr-10 py-2.5 text-sm text-hair-900 placeholder-hair-400 focus:border-gold focus:outline-none transition-colors"
+            className="w-full rounded-full border border-border-subtle bg-surface-card pl-10 pr-10 py-2.5 text-sm text-hair-900 placeholder-hair-400 focus:border-gold focus:outline-none transition-colors"
           />
           {searchInput && (
             <button
@@ -104,10 +104,10 @@ export default function FilterBar({
           {/* Botão de Alternar Filtros Avançados no Mobile */}
           <button
             onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
-            className="touch-target inline-flex items-center gap-2 rounded-sm border border-border-strong bg-surface-card px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-hair-900 md:hidden"
+            className="touch-target inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface-card px-4 py-2.5 text-sm font-medium text-hair-900 md:hidden"
             aria-expanded={mobileFiltersOpen}
           >
-            <SlidersHorizontal className="h-4 w-4 text-gold" />
+            <SlidersHorizontal className="h-4 w-4 text-gold-dark" />
             <span>Filtros {hasActiveFilters && "• Ativos"}</span>
           </button>
 
@@ -120,7 +120,7 @@ export default function FilterBar({
               id="sort-select"
               value={currentSort}
               onChange={(e) => updateUrlParam("ordenar", e.target.value)}
-              className="rounded-sm border border-border-subtle bg-surface-card px-3 py-2.5 text-xs font-medium text-hair-900 focus:border-gold focus:outline-none"
+              className="rounded-full border border-border-subtle bg-surface-card px-3 py-2.5 text-xs font-medium text-hair-900 focus:border-gold focus:outline-none"
             >
               <option value="destaque">Destaques</option>
               <option value="nome_asc">Nome (A - Z)</option>
@@ -134,7 +134,7 @@ export default function FilterBar({
       <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
         <button
           onClick={() => updateUrlParam("categoria", "todas")}
-          className={`touch-target shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wider transition-all ${
+          className={`touch-target shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
             currentCategory === "todas"
               ? "bg-hair-900 text-surface-primary shadow-sm"
               : "bg-surface-secondary text-hair-700 hover:bg-champagne-200 border border-border-subtle"
@@ -146,7 +146,7 @@ export default function FilterBar({
           <button
             key={cat.id}
             onClick={() => updateUrlParam("categoria", cat.slug)}
-            className={`touch-target shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wider transition-all ${
+            className={`touch-target shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
               currentCategory === cat.slug
                 ? "bg-hair-900 text-surface-primary shadow-sm"
                 : "bg-surface-secondary text-hair-700 hover:bg-champagne-200 border border-border-subtle"
@@ -162,12 +162,12 @@ export default function FilterBar({
         aria-busy={isPending}
         className={`${
           mobileFiltersOpen ? "block" : "hidden"
-        } md:block rounded-md border border-border-subtle bg-surface-card p-5 shadow-sm transition-opacity ${isPending ? "opacity-60" : "opacity-100"}`}
+        } md:block rounded-2xl border border-border-subtle bg-surface-card p-5 shadow-sm transition-opacity ${isPending ? "opacity-60" : "opacity-100"}`}
       >
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {/* Filtro de Comprimento */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-hair-700 mb-2">
+            <label className="block text-sm font-medium text-hair-700 mb-2">
               Comprimento
             </label>
             <select
@@ -186,7 +186,7 @@ export default function FilterBar({
 
           {/* Filtro de Cor / Tonalidade */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-hair-700 mb-2">
+            <label className="block text-sm font-medium text-hair-700 mb-2">
               Cor / Tonalidade
             </label>
             <select
@@ -205,7 +205,7 @@ export default function FilterBar({
 
           {/* Filtro de Textura */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-hair-700 mb-2">
+            <label className="block text-sm font-medium text-hair-700 mb-2">
               Textura
             </label>
             <select
