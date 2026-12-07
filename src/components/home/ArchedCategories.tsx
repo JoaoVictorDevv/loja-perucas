@@ -11,30 +11,30 @@ export default function ArchedCategories() {
     {
       id: "cat-brasileiro",
       name: "Naturais do Sul",
-      subtitle: "Fios virgens, castanhos e pontas cheias",
+      subtitle: "Fios virgens em tons castanhos",
       slug: "cabelos-do-sul-naturais",
-      imageUrl: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
+      imageUrl: "/images/products/cabelo-do-sul-virgem-castanho.png",
     },
     {
       id: "cat-loiros-sul",
       name: "Loiros do Sul",
-      subtitle: "Fios selecionados e clareados com cuidado",
+      subtitle: "Fios do Sul em tons de loiro",
       slug: "loiros-do-sul",
-      imageUrl: "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=800&q=80",
+      imageUrl: "/images/products/cabelo-do-sul-loiro-perolado.png",
     },
     {
       id: "cat-fita",
       name: "Fita com Cabelo do Sul",
-      subtitle: "Aplicação discreta e confortável",
+      subtitle: "Preparado na fita adesiva",
       slug: "fita-adesiva-cabelo-do-sul",
-      imageUrl: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=80",
+      imageUrl: "/images/products/cabelo-do-sul-fita-morena-iluminada.png",
     },
     {
       id: "cat-queratina",
       name: "Queratina com Cabelo do Sul",
-      subtitle: "Distribuição mecha a mecha",
+      subtitle: "Preparado com queratina",
       slug: "nanocapsulas-queratina-cabelo-do-sul",
-      imageUrl: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80",
+      imageUrl: "/images/products/cabelo-do-sul-nanocapsulas-queratina.png",
     },
   ];
 

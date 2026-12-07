@@ -2,12 +2,10 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import Hero from "@/components/home/Hero";
-import PillarsBar from "@/components/home/PillarsBar";
 import ArchedCategories from "@/components/home/ArchedCategories";
 import CampaignBanner from "@/components/home/CampaignBanner";
 import EditorialBanner from "@/components/home/EditorialBanner";
 import AboutSection from "@/components/home/AboutSection";
-import Differentials from "@/components/home/Differentials";
 import ResultsGallery from "@/components/home/ResultsGallery";
 import ContactSection from "@/components/home/ContactSection";
 import ProductCard from "@/components/catalog/ProductCard";
@@ -23,9 +21,6 @@ export default async function HomePage() {
     <div className="flex flex-col">
       {/* 1. Hero de Alto Impacto (Design Inspirado na Imagem 2) */}
       <Hero />
-
-      {/* 2. Barra de 4 Pilares de Confiança (Design Inspirado na Imagem 1) */}
-      <PillarsBar />
 
       {/* 3. Cards Arqueados de Categorias (Design Inspirado na Imagem 1 "Luxury Care For Every You") */}
       <ArchedCategories />
@@ -86,9 +81,6 @@ export default async function HomePage() {
 
       {/* 7. Sobre a VLR Cabelos (estritamente com informações 100% confirmadas) */}
       <AboutSection />
-
-      {/* 8. Nossos Diferenciais */}
-      <Differentials />
 
       {/* 9. Galeria de inspirações com Lightbox */}
       <ResultsGallery />

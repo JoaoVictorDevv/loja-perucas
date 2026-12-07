@@ -1,7 +1,5 @@
 import React from "react";
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
-import { CONFIRMED_INFO } from "@/data/confirmedInfo";
 
 export default function AboutSection() {
   return (
@@ -39,26 +37,6 @@ export default function AboutSection() {
             <p className="text-base text-hair-700 leading-relaxed font-light">
               Há mais de 10 anos, a VLR atende no <strong>atacado</strong> e no <strong>varejo</strong>, oferecendo lotes selecionados para profissionais, salões e clientes finais em todo o Brasil.
             </p>
-
-            {/* Lista dos Pilares Oficiais */}
-            <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {CONFIRMED_INFO.confirmedPillars.slice(0, 4).map((pillar) => (
-                <div
-                  key={pillar.id}
-                  className="flex items-start gap-3 rounded border border-border-subtle bg-surface-primary p-3.5"
-                >
-                  <CheckCircle2 className="h-5 w-5 text-gold shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-hair-900">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-xs text-hair-500 mt-0.5">
-                      {pillar.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
 
             <div className="pt-2 text-xs text-hair-500 border-l-2 border-gold pl-3">
               Nosso atendimento é consultivo e humanizado via WhatsApp para esclarecer dúvidas sobre gramaturas, métodos e indicações para cada tipo de fio.

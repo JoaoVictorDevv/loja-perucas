@@ -60,8 +60,8 @@ export default function EditorialBanner() {
           {/* Imagem Editorial (Direita) */}
           <div className="relative h-72 sm:h-96 lg:h-full min-h-[360px] lg:col-span-5 bg-hair-900">
             <Image
-              src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=1200&q=80"
-              alt="Naturalidade e brilho dos cabelos humanos do Sul VLR Cabelos"
+              src="/images/products/cabelo-do-sul-cacheado-3a-3b.png"
+              alt="Cabelo humano do Sul cacheado da VLR Cabelos"
               fill
               sizes="(max-width: 1024px) 100vw, 45vw"
               className="object-cover"

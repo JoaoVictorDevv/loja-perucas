@@ -74,13 +74,6 @@ export default function ProductCard({ product, priorityImage = false }: ProductC
           </div>
         )}
 
-        <div className="absolute top-3 left-3 flex flex-col gap-1">
-          {product.isFeatured && (
-            <span className="rounded-sm bg-hair-900/90 backdrop-blur-xs px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-surface-primary">
-              Destaque
-            </span>
-          )}
-        </div>
       </Link>
 
       {/* Conteúdo do Card */}

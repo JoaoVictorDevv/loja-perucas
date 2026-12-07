@@ -33,35 +33,35 @@ export const PLACEHOLDER_CATEGORIES: Category[] = [
     id: "cat-1",
     slug: "cabelos-do-sul-naturais",
     name: "Cabelos do Sul Naturais",
-    description: "Cabelos virgens e selecionados, pontas cheias e textura sedosa.",
+    description: "Cabelos humanos do Sul virgens, em tons naturais.",
     order: 1,
   },
   {
     id: "cat-2",
     slug: "loiros-do-sul",
     name: "Loiros do Sul",
-    description: "Fios do Sul selecionados e clareados para loiros e morenas iluminadas.",
+    description: "Fios do Sul em tons de loiro e morena iluminada.",
     order: 2,
   },
   {
     id: "cat-3",
     slug: "fita-adesiva-cabelo-do-sul",
     name: "Fita Adesiva com Cabelo do Sul",
-    description: "Cabelo do Sul preparado para aplicação invisível, confortável e de rápida manutenção.",
+    description: "Cabelo do Sul preparado na fita adesiva para mega hair.",
     order: 3,
   },
   {
     id: "cat-4",
     slug: "nanocapsulas-queratina-cabelo-do-sul",
     name: "Nanocápsulas e Queratina com Cabelo do Sul",
-    description: "Fios do Sul preparados em mechas finas para máxima distribuição.",
+    description: "Fios do Sul preparados em mechas com queratina.",
     order: 4,
   },
   {
     id: "cat-5",
     slug: "ondulados-cacheados-do-sul",
     name: "Ondulados e Cacheados do Sul",
-    description: "Fios do Sul com curvaturas definidas, volume e balanço natural.",
+    description: "Fios do Sul ondulados e cacheados.",
     order: 5,
   },
 ];
@@ -73,13 +73,12 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
     name: "Cabelo do Sul Virgem - Castanho",
     category: "cabelos-do-sul-naturais",
     description:
-      "Cabelo 100% humano do Sul, com fios virgens selecionados individualmente. Cutículas alinhadas na mesma direção, proporcionando brilho natural, maciez e caimento impecável. Aceita coloração e descoloração por profissional.",
+      "Cabelo 100% humano do Sul, virgem, em tons de castanho natural. Comprimento, tonalidade e gramatura são confirmados no orçamento pelo WhatsApp.",
     features: [
-      "100% Cabelo Humano do Sul",
-      "Fios virgens e cutículas 100% alinhadas",
-      "Pontas densas e cheias de cima a baixo",
-      "Sem mistura de fibras sintéticas ou pelos",
-      "Indicado para qualquer método de mega hair",
+      "100% cabelo humano do Sul",
+      "Fios virgens, sem química",
+      "Sem misturas",
+      "Comprimentos de 50 a 70 cm",
     ],
     images: [
       {
@@ -135,12 +134,11 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
     name: "Cabelo do Sul Loiro Perolado",
     category: "loiros-do-sul",
     description:
-      "Fios humanos do Sul selecionados e clareados cuidadosamente para preservar elasticidade, brilho e toque sedoso. Ideal para quem busca um loiro claro de alto impacto.",
+      "Cabelo humano do Sul em tom loiro perolado. Tons e comprimentos disponíveis são confirmados no orçamento pelo WhatsApp.",
     features: [
-      "100% Cabelo Humano do Sul",
-      "Processo de clareamento suave e sem danos à fibra",
-      "Cutículas seladas com brilho perolado",
-      "Sedosidade incomparável ao toque",
+      "100% cabelo humano do Sul",
+      "Tom loiro perolado",
+      "Sem misturas",
     ],
     images: [
       {
@@ -188,13 +186,12 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
     name: "Cabelo do Sul na Fita - Morena Iluminada",
     category: "fita-adesiva-cabelo-do-sul",
     description:
-      "Cabelo humano do Sul preparado em mechas com fita invisível ultrafina. Permite prender o cabelo sem marcar e distribui o peso de forma homogênea.",
+      "Cabelo humano do Sul preparado na fita adesiva para mega hair, no efeito morena iluminada.",
     features: [
-      "100% Cabelo Humano do Sul",
-      "Base de micropele ultrafina e flexível",
-      "Fita adesiva hipoalergênica de fixação prolongada",
-      "Efeito Morena Iluminada em degradê suave",
-      "Reutilizável na manutenção com nova fita",
+      "100% cabelo humano do Sul",
+      "Preparado na fita adesiva",
+      "Efeito morena iluminada",
+      "Sem misturas",
     ],
     images: [
       {
@@ -249,12 +246,11 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
     name: "Cabelo do Sul Ondulado Natural",
     category: "ondulados-cacheados-do-sul",
     description:
-      "Cabelo humano do Sul com ondas naturais, balanço fluido e fios encorpados. Ideal para quem deseja volume equilibrado sem aspecto pesado.",
+      "Cabelo humano do Sul com ondulação natural.",
     features: [
-      "100% Cabelo Humano do Sul",
-      "Ondulação natural sem química de permanente",
-      "Cutículas intactas de alta durabilidade",
-      "Pode ser escovado ou mantido ondulado após lavagem",
+      "100% cabelo humano do Sul",
+      "Ondulação natural",
+      "Sem misturas",
     ],
     images: [
       {
@@ -300,13 +296,11 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
     name: "Cabelo do Sul em Nanocápsulas de Queratina",
     category: "nanocapsulas-queratina-cabelo-do-sul",
     description:
-      "Cabelo humano do Sul preparado em mechas com queratina de alta aderência. Cápsulas pequenas e transparentes para uma aplicação discreta.",
+      "Cabelo humano do Sul preparado em mechas com queratina para mega hair.",
     features: [
-      "100% Cabelo Humano do Sul",
-      "Queratina de alta aderência",
-      "Pontas seladas mecha a mecha com precisão",
-      "Liberdade total para penteados presos",
-      "Longa duração com manutenções periódicas",
+      "100% cabelo humano do Sul",
+      "Preparado com queratina, mecha a mecha",
+      "Sem misturas",
     ],
     images: [
       {
@@ -364,12 +358,11 @@ export const PLACEHOLDER_PRODUCTS: Product[] = [
     name: "Cabelo do Sul Cacheado 3A/3B - Castanho",
     category: "ondulados-cacheados-do-sul",
     description:
-      "Cabelo humano do Sul com cachos definidos, curvatura 3A/3B, volume e toque macio.",
+      "Cabelo humano do Sul cacheado, curvatura 3A/3B.",
     features: [
-      "100% Cabelo Humano do Sul",
-      "Curvatura viva com alta retenção de umidade",
-      "Sem ressecamento nas pontas",
-      "Ideal para técnicas de nó italiano, fita ou mechas soltas",
+      "100% cabelo humano do Sul",
+      "Curvatura 3A/3B",
+      "Sem misturas",
     ],
     images: [
       {

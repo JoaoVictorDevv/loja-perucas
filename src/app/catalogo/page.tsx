@@ -126,7 +126,7 @@ export default async function CatalogoPage({
             Procura uma especificação personalizada ou compras em grande volume?
           </h2>
           <p className="text-sm text-hair-600 font-light max-w-xl mx-auto">
-            Atendemos salões e profissionais com condições diferenciadas no atacado. Entre em contato com nossa equipe técnica pelo WhatsApp.
+            Atendemos salões e profissionais com condições diferenciadas no atacado. Fale com a VLR pelo WhatsApp.
           </p>
           <div className="pt-2">
             <a

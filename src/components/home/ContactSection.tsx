@@ -32,8 +32,8 @@ export default function ContactSection() {
             <div className="lg:col-span-4 order-2 lg:order-1">
               <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-square w-full overflow-hidden rounded-2xl border border-border-subtle shadow-md bg-surface-card">
                 <Image
-                  src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80"
-                  alt="Resultado exuberante com cabelos VLR Cabelos"
+                  src="/images/products/cabelo-do-sul-ondulado-natural.png"
+                  alt="Cabelo humano do Sul ondulado da VLR Cabelos"
                   fill
                   sizes="(max-width: 1024px) 100vw, 35vw"
                   className="object-cover"
@@ -53,7 +53,7 @@ export default function ContactSection() {
               </h2>
 
               <p className="text-sm sm:text-base text-hair-600 font-light leading-relaxed max-w-xl">
-                Tire suas dúvidas sobre tamanhos, gramaturas ideais e melhores métodos para o seu perfil ou para o estoque do seu salão. Nossa equipe responde rapidamente no WhatsApp com orçamentos personalizados.
+                Tire suas dúvidas sobre tamanhos, gramaturas ideais e melhores métodos para o seu perfil ou para o estoque do seu salão. O orçamento é feito direto pelo WhatsApp, de acordo com o seu pedido.
               </p>
 
               <div className="flex flex-wrap gap-4 text-xs font-medium text-hair-700">
