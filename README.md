@@ -19,9 +19,10 @@ O site é uma vitrine. Ele **não faz pagamentos**, não coleta dados de cartão
 9. [Como rodar](#como-rodar)
 10. [Validação](#validação)
 11. [Variáveis de ambiente](#variáveis-de-ambiente)
-12. [Convenção de commits](#convenção-de-commits)
-13. [Pendências com a cliente](#pendências-com-a-cliente)
-14. [Histórico de mudanças](#histórico-de-mudanças)
+12. [Publicação na Vercel](#publicação-na-vercel)
+13. [Convenção de commits](#convenção-de-commits)
+14. [Pendências com a cliente](#pendências-com-a-cliente)
+15. [Histórico de mudanças](#histórico-de-mudanças)
 
 ---
 
@@ -167,6 +168,20 @@ Copie `.env.example` para `.env.local`:
 
 Variáveis `NEXT_PUBLIC_` vão para o navegador e nunca devem conter segredos. Veja também [SECURITY.md](SECURITY.md).
 
+## Publicação na Vercel
+
+O site de apresentação para a cliente fica na Vercel:
+
+- **Endereço:** https://vlrcabelos.vercel.app
+- **Projeto:** `vlrcabelos`, no time `olucasdev`, framework Next.js.
+- **Origem:** branch `main` do repositório `JoaoVictorDevv/loja-perucas`.
+
+Hoje um `git push` **não** publica sozinho: depois de enviar ao GitHub, é preciso criar uma nova publicação de produção do `main` pelo painel da Vercel (Deployments → Redeploy, ou "Create Deployment" escolhendo `main`) ou pela CLI (`vercel deploy --prod`). Para publicar a cada push, conecte o repositório em Settings → Git do projeto.
+
+Depois de publicar, confira `/`, `/varejo`, `/atacado` e `/catalogo` no celular.
+
+Quando o domínio oficial for registrado, ele entra em Settings → Domains do projeto, e `NEXT_PUBLIC_*` são configuradas em Settings → Environment Variables.
+
 ## Convenção de commits
 
 Mensagens em português, no formato `tipo(escopo): descrição`, uma mudança lógica por commit:
@@ -194,8 +209,14 @@ Arquivos gerados (`.next/`, `node_modules/`, `.env.local`) ficam fora do control
 - Depoimentos reais de clientes, para ativar a seção de avaliações.
 - Endereço do e-mail comercial (ex.: contato@ ou comercial@).
 - Confirmar o foco: atacado, varejo ou os dois. O site já atende os dois públicos separadamente.
+- Domínio oficial (ex.: vlrcabelos.com.br, a confirmar) e e-mails da marca, registrados no nome da cliente.
+- IDs do Meta Pixel e do Google, para medir os anúncios.
 
 ## Histórico de mudanças
+
+### 2026-12-09 — Publicação na Vercel
+- Site atualizado em produção em https://vlrcabelos.vercel.app, com o redesign, a divisão varejo/atacado e o guia do varejo.
+- README documenta como publicar e por que o push ainda não publica sozinho.
 
 ### 2026-12-07 — Guia "Qual cabelo é pra mim?" e limpeza do repositório
 - Guia de quatro perguntas no varejo, com sugestão de linhas e mensagem pronta para o WhatsApp.
